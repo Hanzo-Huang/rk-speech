@@ -1,6 +1,5 @@
 model_repo = "HanzoHuang/Whisper-RKNN2"
-revision = "fe8fd6eda8547c2425b8476369bb2bb42faa31f8"
-private = true
+revision = "b775761f7716d33d67f44ae449a589c4b8ab3743"
 
 [defaults]
 task = "stt"

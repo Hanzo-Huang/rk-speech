@@ -44,23 +44,23 @@ Run `curl -fsS http://localhost:8080/healthz` on the board to check readiness. I
 
 ## Models
 
-Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Public source** and **private source** describe where Actions downloads the weights. **Build only** means the workflow skips publication for that model.
+Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Public source** describes where Actions downloads the weights. **Build only** means the workflow skips publication for that model.
 
 | Image suffix | Language or voice | NPU stage | Release setting |
 | --- | --- | --- | --- |
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
-| `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Private source |
-| `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · private source |
-| `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · private source · experimental |
-| `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Private source |
-| `mms-tts-eng:rk3576` | English | Encoder and decoder | Build only · private source |
-| `mms-tts-spa:rk3576` | Spanish | Decoder | Build only · private source · experimental |
-| `mms-tts-fra:rk3576` | French | Decoder | Build only · private source · experimental |
-| `mms-tts-nan:rk3576` | Min Nan, romanized | Decoder | Build only · private source · experimental |
-| `whisper-base:rk3576` | English or Mandarin · up to 20 s | Encoder and decoder | Private source |
-| `zipformer-bilingual:rk3576` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Private source |
-| `sensevoice-small:rk3576` | English or Mandarin · up to 20 s | Encoder | Build only · private source |
+| `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |
+| `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
+| `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · public source · experimental |
+| `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Public source |
+| `mms-tts-eng:rk3576` | English | Encoder and decoder | Build only · public source |
+| `mms-tts-spa:rk3576` | Spanish | Decoder | Build only · public source · experimental |
+| `mms-tts-fra:rk3576` | French | Decoder | Build only · public source · experimental |
+| `mms-tts-nan:rk3576` | Min Nan, romanized | Decoder | Build only · public source · experimental |
+| `whisper-base:rk3576` | English or Mandarin · up to 20 s | Encoder and decoder | Public source |
+| `zipformer-bilingual:rk3576` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Public source |
+| `sensevoice-small:rk3576` | English or Mandarin · up to 20 s | Encoder | Build only · public source |
 
 Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images share runtime layers, so Docker can reuse them when you pull another voice.
 
@@ -130,7 +130,7 @@ Pull requests and pushes to `main` build public-source variants selected for bat
 
 ### Model sources and conversion
 
-Each family has a repository under Hugging Face **Models** with a README and folders for its variants. Docker downloads the selected folder’s files from a pinned model repository revision and checks their SHA-256 hashes. Sign in to browse private model repositories.
+Each family has a repository under Hugging Face **Models** with a README and folders for its variants. Docker downloads the selected folder’s files from a pinned model repository revision and checks their SHA-256 hashes. Each repository includes upstream license notices.
 
 | Family | Hugging Face model repository |
 | --- | --- |
@@ -142,7 +142,7 @@ Each family has a repository under Hugging Face **Models** with a README and fol
 | SenseVoice | [SenseVoice-RKNN2](https://huggingface.co/HanzoHuang/SenseVoice-RKNN2) |
 | Kokoro and Heart Fast | [Kokoro-RKNN2](https://huggingface.co/HanzoHuang/Kokoro-RKNN2) |
 
-The MMS-TTS repository contains English, Spanish, French and Min Nan bundles. Failed French and Spanish all-RKNN conversions are preserved in its private archive and excluded from builds. [Upstream MMS](https://huggingface.co/facebook/mms-tts) lists over 1,100 languages, each with a separate checkpoint. This project covers only the four listed above.
+The MMS-TTS repository contains English, Spanish, French and Min Nan bundles. Failed French and Spanish all-RKNN conversions are preserved in its archive and excluded from builds. [Upstream MMS](https://huggingface.co/facebook/mms-tts) lists over 1,100 languages, each with a separate checkpoint. This project covers only the four listed above. MMS remains subject to CC BY-NC 4.0 noncommercial terms.
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 

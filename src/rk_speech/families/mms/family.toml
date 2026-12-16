@@ -1,7 +1,6 @@
 model_repo = "HanzoHuang/MMS-TTS-RKNN2"
-revision = "d713816634bc02785a3dc7560333bf40d65ae222"
+revision = "08675c37ac58c8637e8a783743deaa4093727bca"
 engine = "mms-tts"
-private = true
 
 [defaults]
 max_input_length = 99

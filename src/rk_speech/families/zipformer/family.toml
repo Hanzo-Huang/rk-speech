@@ -1,6 +1,5 @@
 model_repo = "HanzoHuang/Zipformer-RKNN2"
-revision = "dfcd8953090cb79e065310257ddacea54d2e97c0"
-private = true
+revision = "d6193573cfb3f3da41f89f25241bda13f1b15b12"
 
 [defaults]
 task = "stt"

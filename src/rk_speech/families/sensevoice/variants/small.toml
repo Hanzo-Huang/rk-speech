@@ -13,3 +13,4 @@ language_selection = true
 "embedding.npy" = "83cf1fc5680fdf6d7edb411be5ce351cad4eca03b29a5bf5050aa19dfcc12267"
 "chn_jpn_yue_eng_ko_spectok.bpe.model" = "aa87f86064c3730d799ddf7af3c04659151102cba548bce325cf06ba4da4e6a8"
 "README.md" = "fb11ed5ffd8f1edbfb88ce9851fc8103c98e83ecbde87c818813ee11c3fe72a7"
+"LICENSE-FunASR-Model-License.txt" = "7dba975a2069691db4992b0592d70828b330d2f8a30a71450f4e152a554e84f8"

@@ -1,6 +1,5 @@
 model_repo = "HanzoHuang/SenseVoice-RKNN2"
-revision = "b04fd934a0aff28b628ec951df7d6d6431759b7d"
-private = true
+revision = "31ed3b5668af61a756fcf330ba94db7f2234f569"
 
 [defaults]
 task = "stt"

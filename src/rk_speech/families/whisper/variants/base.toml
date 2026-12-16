@@ -11,3 +11,5 @@ language_selection = true
 "mel_80_filters.txt" = "dab781aec9ccef394d53fdca80977939a21fb8990af8add3b463c548396cb636"
 "vocab_zh.txt" = "d04f1423550ba73e41c1e2ca6254ae5cb2c9c01f735cd09c60c21f93c34f6eab"
 "README.md" = "d070fd26d7719c569338aa0fe9841095f5f7ecdefc195d4c4661b68070911674"
+"LICENSE-Whisper-MIT.txt" = "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+"LICENSE-Apache-2.0.txt" = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"

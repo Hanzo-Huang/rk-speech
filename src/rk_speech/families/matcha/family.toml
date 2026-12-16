@@ -1,6 +1,5 @@
 model_repo = "HanzoHuang/Matcha-TTS-RKNN2"
-revision = "8fd9ea380a8c94c2963310a536fb2bb2e3b4b59c"
-private = true
+revision = "2307480b156d5d17c8d676bc25df5f32d51212d5"
 
 [defaults]
 max_input_length = 320
