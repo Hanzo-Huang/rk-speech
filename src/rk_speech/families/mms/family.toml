@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/mms-tts-rknn-bucket"
+model_repo = "HanzoHuang/MMS-TTS-RKNN2"
+revision = "f6a113dfae9abb128dbb5a925214661a355f5371"
 engine = "mms-tts"
 private = true
 

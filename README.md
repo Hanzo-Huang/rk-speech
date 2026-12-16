@@ -126,17 +126,17 @@ Pull requests and pushes to `main` build public-source variants selected for bat
 
 ### Model sources and conversion
 
-Model artifacts live in one Hugging Face bucket per family. Each variant has a bucket path with the files its image needs. Sign in with an account that has access to browse private buckets. Docker reads the variant file, downloads the selected assets from Hugging Face, and checks their hashes.
+Each family has a repository under Hugging Face **Models** with a README and one folder per tested variant. Docker downloads the selected folder’s files from a pinned model repository revision and checks their SHA-256 hashes. Sign in to browse private model repositories.
 
-| Family | Artifact bucket |
+| Family | Hugging Face model repository |
 | --- | --- |
-| Piper | [piper-voices-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/piper-voices-rknn-bucket) |
-| MMS-TTS | [mms-tts-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/mms-tts-rknn-bucket) |
-| Whisper | [whisper-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/whisper-rknn-bucket) |
-| Zipformer | [zipformer-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/zipformer-rknn-bucket) |
-| Matcha | [matcha-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/matcha-rknn-bucket) |
-| SenseVoice | [sensevoice-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/sensevoice-rknn-bucket) |
-| Kokoro and Heart Fast | [kokoro-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/kokoro-rknn-bucket) |
+| Piper | [Piper-RKNN2](https://huggingface.co/HanzoHuang/Piper-RKNN2) |
+| MMS-TTS | [MMS-TTS-RKNN2](https://huggingface.co/HanzoHuang/MMS-TTS-RKNN2) |
+| Whisper | [Whisper-RKNN2](https://huggingface.co/HanzoHuang/Whisper-RKNN2) |
+| Zipformer | [Zipformer-RKNN2](https://huggingface.co/HanzoHuang/Zipformer-RKNN2) |
+| Matcha | [Matcha-TTS-RKNN2](https://huggingface.co/HanzoHuang/Matcha-TTS-RKNN2) |
+| SenseVoice | [SenseVoice-RKNN2](https://huggingface.co/HanzoHuang/SenseVoice-RKNN2) |
+| Kokoro and Heart Fast | [Kokoro-RKNN2](https://huggingface.co/HanzoHuang/Kokoro-RKNN2) |
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 
@@ -151,12 +151,12 @@ src/rk_speech/
 └── families/piper/
     ├── backend.py                     Inference code shared by Piper voices
     ├── requirements.txt               Piper dependencies
-    ├── family.toml                     Bucket and shared model settings
+    ├── family.toml                     Model repository and shared settings
     └── variants/
         ├── en_US-amy-medium.toml       Hugging Face path, language, file hashes
         └── zh_CN-huayan-medium.toml
 ```
 
-To add a voice, language, or size, copy a nearby file in the family's `variants/` folder. The filename gives the model ID. Set the new Hugging Face path, language details, and artifact hashes. [Piper Amy example](src/rk_speech/families/piper/variants/en_US-amy-medium.toml)
+To add a voice, language, or size, copy a nearby file in the family's `variants/` folder. The filename gives the model ID. Set the Hugging Face revision and path, language details, and artifact hashes. [Piper Amy example](src/rk_speech/families/piper/variants/en_US-amy-medium.toml)
 
 Docker includes the selected backend and one model bundle. Model-specific graph settings and tokenizer data travel with the weights on Hugging Face. See [AGENTS.md](AGENTS.md) for adding a family and validating a model on the board.

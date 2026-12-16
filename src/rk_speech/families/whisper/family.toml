@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/whisper-rknn-bucket"
+model_repo = "HanzoHuang/Whisper-RKNN2"
+revision = "fe8fd6eda8547c2425b8476369bb2bb42faa31f8"
 private = true
 
 [defaults]

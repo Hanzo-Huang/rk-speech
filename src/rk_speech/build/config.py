@@ -60,6 +60,9 @@ def variant(path: Path, spec: dict, profiles: dict):
         raise ValueError(f"{path} is missing settings: {', '.join(sorted(missing))}")
 
     prefix = entry.pop("path")
+    revision = entry.pop("revision", spec.get("revision", ""))
+    if not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError(f"{path} must pin a Hugging Face model repository revision")
     artifacts = entry.pop("artifacts", {})
     bundle = entry.get("bundle")
     if bundle and artifacts:
@@ -77,7 +80,7 @@ def variant(path: Path, spec: dict, profiles: dict):
         "engine": engine,
         "private": entry.get("private", spec.get("private", False)),
         "rknn_version": entry.get("rknn_version", spec.get("rknn_version", DEFAULT_RKNN_VERSION)),
-        "url": f'https://huggingface.co/buckets/{spec["bucket"]}/resolve/{quote(prefix)}',
+        "url": f'https://huggingface.co/{spec["model_repo"]}/resolve/{revision}/{quote(prefix)}',
         "files": files,
         "sha256": artifacts,
     }

@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/sensevoice-rknn-bucket"
+model_repo = "HanzoHuang/SenseVoice-RKNN2"
+revision = "b04fd934a0aff28b628ec951df7d6d6431759b7d"
 private = true
 
 [defaults]

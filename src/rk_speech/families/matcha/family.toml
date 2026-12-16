@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/matcha-rknn-bucket"
+model_repo = "HanzoHuang/Matcha-TTS-RKNN2"
+revision = "8fd9ea380a8c94c2963310a536fb2bb2e3b4b59c"
 private = true
 
 [defaults]

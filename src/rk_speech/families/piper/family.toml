@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/piper-voices-rknn-bucket"
+model_repo = "HanzoHuang/Piper-RKNN2"
+revision = "9591af5555488c3e50d56602cfc922606c82d291"
 voice_tags = true
 
 [defaults]

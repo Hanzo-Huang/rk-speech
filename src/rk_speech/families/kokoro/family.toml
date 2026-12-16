@@ -1,4 +1,5 @@
-bucket = "HanzoHuang/kokoro-rknn-bucket"
+model_repo = "HanzoHuang/Kokoro-RKNN2"
+revision = "85a6266bb0886b1f0b73a62b3e87d1b244667b28"
 private = true
 
 [defaults]
