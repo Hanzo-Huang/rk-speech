@@ -103,3 +103,6 @@ class RknnPiperVoice(PiperVoice):
         if output.tell() <= 44:
             raise InvalidSpeechInput("Enter text with pronounceable characters for this voice.")
         return output.getvalue()
+
+
+open_model = RknnPiperVoice.open

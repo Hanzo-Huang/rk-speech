@@ -74,3 +74,6 @@ class MatchaVoice:
         if not np.isfinite(audio).all():
             raise RuntimeError("HiFi-GAN returned invalid audio")
         return pcm_wav(audio, self.sample_rate)
+
+
+open_model = MatchaVoice

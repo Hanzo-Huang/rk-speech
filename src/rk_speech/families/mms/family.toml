@@ -1,0 +1,6 @@
+bucket = "HanzoHuang/mms-tts-rknn-bucket"
+engine = "mms-tts"
+private = true
+
+[defaults]
+max_input_length = 99

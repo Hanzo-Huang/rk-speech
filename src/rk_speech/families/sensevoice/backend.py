@@ -95,3 +95,6 @@ class SenseVoice:
         text = "".join(self.tokenizer.id_to_piece(token) for token in collapsed)
         text = text.replace("▁", " ")
         return re.sub(r"<\|[^|]*\|>", "", text).strip()
+
+
+open_model = SenseVoice

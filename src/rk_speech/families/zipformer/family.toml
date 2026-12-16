@@ -1,0 +1,5 @@
+bucket = "HanzoHuang/zipformer-rknn-bucket"
+private = true
+
+[defaults]
+task = "stt"

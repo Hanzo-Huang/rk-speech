@@ -1,0 +1,5 @@
+bucket = "HanzoHuang/piper-voices-rknn-bucket"
+voice_tags = true
+
+[defaults]
+max_input_length = 2000

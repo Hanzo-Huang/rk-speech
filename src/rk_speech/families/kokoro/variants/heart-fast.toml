@@ -1,0 +1,17 @@
+path = "rk3576/en-us/heart-fast/v1.0"
+engine = "kokoro-convonly"
+name = "Kokoro Heart Fast (experimental)"
+language = "en-US"
+language_name = "English (US)"
+publish = false
+processor = "CPU + NPU"
+
+[bundle]
+manifest = "convonly.manifest.json"
+manifest_sha256 = "24244b7054bc3626fc22f4ee9bc013ef63aaa5cf409675cafbc10e1c53957ed9"
+generated_files = ["kokoro-prefix-ort.onnx"]
+required_files = ["prefix/models/main0.fp16.rknn", "tail/merge-rank4.rk3576.fp16.rknn", "tail/models/branch0_unit0_conv1.convonly.rk3576.fp16.rknn", "generator-dynamic-hardened.onnx"]
+
+[bundle.identity]
+schema = "kokoro.convonly.bundle.v1"
+status = "CANDIDATE_MANIFEST_ONLY"

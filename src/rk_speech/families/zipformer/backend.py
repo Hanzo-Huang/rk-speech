@@ -84,3 +84,6 @@ class Zipformer:
                     tokens.append(token)
                     decoder = self.infer(self.decoder, [np.array([tokens[-2:]], np.int64)])[0]
         return "".join(self.vocab.get(token, "") for token in tokens[2:]).replace("▁", " ").strip()
+
+
+open_model = Zipformer

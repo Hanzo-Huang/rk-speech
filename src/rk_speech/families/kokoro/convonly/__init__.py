@@ -6,15 +6,14 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-import subprocess
 
 import numpy as np
 import onnxruntime as ort
 
-from ...common import InvalidSpeechInput
+from ....common import InvalidSpeechInput
+from ....metadata import packaged_model
 
 UPSTREAM = Path(__file__).with_name("kokoro_convonly_upstream")
-MANIFEST_SHA256 = "24244b7054bc3626fc22f4ee9bc013ef63aaa5cf409675cafbc10e1c53957ed9"
 sys.path.insert(0, str(UPSTREAM))
 from rkvoice_stream.backends.tts.kokoro_convonly import (  # noqa: E402
     KokoroConvOnlyBackend, KokoroConvOnlyConfig,
@@ -58,7 +57,8 @@ class KokoroConvOnlyVoice:
     def __init__(self, directory: Path):
         directory = Path(directory)
         bundle = directory / "bundle"
-        cfg = KokoroConvOnlyConfig("rk3576", bundle, manifest_sha256=MANIFEST_SHA256)
+        manifest_sha = packaged_model(directory.parent)["bundle"]["manifest_sha256"]
+        cfg = KokoroConvOnlyConfig("rk3576", bundle, manifest_sha256=manifest_sha)
         self.backend = KokoroConvOnlyBackend(cfg)
         self.backend.preload()
         self.backend.prefix = _OrtPrefix(directory / "kokoro-prefix-ort.onnx")
@@ -98,3 +98,6 @@ class KokoroConvOnlyVoice:
 
     def close(self):
         self.backend.close()
+
+
+open_model = KokoroConvOnlyVoice

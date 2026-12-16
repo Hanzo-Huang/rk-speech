@@ -117,3 +117,6 @@ class KokoroVoice:
         if not np.isfinite(samples).all() or not np.any(np.abs(samples) > 1e-7):
             raise RuntimeError("Kokoro returned invalid or silent audio")
         return pcm_wav(samples, self.sample_rate)
+
+
+open_model = KokoroVoice

@@ -62,7 +62,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 
 Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images from the same build share runtime layers, so Docker can reuse them when you pull another voice.
 
-The [model family folders](src/rk_speech/families/) contain one JSON file per tested variant. Piper's tested voices are Amy and Huayan.
+The [model family folders](src/rk_speech/families/) contain one TOML file per tested variant. Piper's tested voices are Amy and Huayan.
 
 <details>
 <summary>What we tested on RK3576</summary>
@@ -113,7 +113,7 @@ docker buildx build --platform linux/arm64 --load \
   -t rk-speech/piper:rk3576-en-us .
 ```
 
-Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. To list the build arguments for other models, run `PYTHONPATH=src python3 -m rk_speech.packaging list`. Each line is `SPEECH_ENGINE/MODEL_ID`. For private sources, export a Hugging Face read token as `HF_TOKEN` and add `--secret id=hf_token,env=HF_TOKEN` to the build. The token is used during the build only.
+Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. To list the build arguments for other models, run `PYTHONPATH=src python3 -m rk_speech.build list` with Python 3.11 or later. Each line is `SPEECH_ENGINE/MODEL_ID`. For private sources, export a Hugging Face read token as `HF_TOKEN` and add `--secret id=hf_token,env=HF_TOKEN` to the build. The token is used during the build only.
 
 ### Publish with GitHub Actions
 
@@ -140,8 +140,23 @@ Model artifacts live in one Hugging Face bucket per family. Each variant has a b
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 
-### Add a voice, language, or size
+### Project layout
 
-Copy a nearby variant file in its family's `variants/` folder. The filename gives the model ID. Set the new Hugging Face path, voice or language details, and artifact hashes. For example, Piper Amy is defined in [en_US-amy-medium.json](src/rk_speech/families/piper/variants/en_US-amy-medium.json).
+Each family has one place for its runtime and its configuration. Piper is a small example.
 
-Each family keeps its backend, dependencies, and shared build settings together. The API and browser interface are shared across families. Docker includes the selected family's code and one model bundle per image. See [AGENTS.md](AGENTS.md) for adding a family and validating a model on the board.
+```text
+src/rk_speech/
+├── app.py, transcriptions.py, web/     Shared API and browser interface
+├── build/                             Docker and CI tooling
+└── families/piper/
+    ├── backend.py                     Inference code shared by Piper voices
+    ├── requirements.txt               Piper dependencies
+    ├── family.toml                     Bucket and shared model settings
+    └── variants/
+        ├── en_US-amy-medium.toml       Hugging Face path, language, file hashes
+        └── zh_CN-huayan-medium.toml
+```
+
+To add a voice, language, or size, copy a nearby file in the family's `variants/` folder. The filename gives the model ID. Set the new Hugging Face path, language details, and artifact hashes. [Piper Amy example](src/rk_speech/families/piper/variants/en_US-amy-medium.toml)
+
+Docker includes the selected backend and one model bundle. Model-specific graph settings and tokenizer data travel with the weights on Hugging Face. See [AGENTS.md](AGENTS.md) for adding a family and validating a model on the board.

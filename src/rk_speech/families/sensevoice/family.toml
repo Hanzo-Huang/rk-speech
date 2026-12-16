@@ -1,0 +1,5 @@
+bucket = "HanzoHuang/sensevoice-rknn-bucket"
+private = true
+
+[defaults]
+task = "stt"

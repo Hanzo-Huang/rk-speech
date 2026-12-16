@@ -38,7 +38,7 @@ jobs:
           args=(--model "$VOICE")
           if [[ "$INCLUDE_PRIVATE" == true ]]; then args+=(--include-private); fi
           if [[ "$PUBLISH" == true ]]; then args+=(--publish); fi
-          groups=$(PYTHONPATH=src python3 -m rk_speech.packaging matrix "${args[@]}")
+          groups=$(PYTHONPATH=src python3 -m rk_speech.build matrix "${args[@]}")
           printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
 
   build:
@@ -104,7 +104,7 @@ jobs:
             fi
             shared_layers=$layers
             docker run --rm --network none --entrypoint python "$image" \
-              -m rk_speech.packaging check --engine "$SPEECH_ENGINE" --model "$voice"
+              -m rk_speech.verify --engine "$SPEECH_ENGINE" --model "$voice"
           done < <(jq -r '.[] | [.id, .package, .tag] | @tsv' <<< "$VOICES")
 
       - name: Sign in to GHCR

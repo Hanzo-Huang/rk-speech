@@ -6,14 +6,14 @@ WORKDIR /build
 ENV PYTHONDONTWRITEBYTECODE=1
 COPY src/rk_speech/ ./rk_speech/
 ARG SPEECH_ENGINE
-RUN python -m rk_speech.packaging runtime --engine "$SPEECH_ENGINE" --output /runtime
+RUN python -m rk_speech.build runtime --engine "$SPEECH_ENGINE" --output /runtime
 
 FROM configuration AS models
 ARG RKNN_VERSION
 ARG PIPER_VOICE=en_US-amy-medium
 ARG MODEL_ID
 RUN --mount=type=secret,id=hf_token \
-    python -m rk_speech.packaging fetch --output /models \
+    python -m rk_speech.build fetch --output /models \
     --engine "$SPEECH_ENGINE" --model "${MODEL_ID:-$PIPER_VOICE}" --rknn-version "$RKNN_VERSION"
 
 FROM python:3.11-slim-bookworm AS runtime

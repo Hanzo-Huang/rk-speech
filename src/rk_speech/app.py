@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from .registry import open_voice, packaged_model
+from .metadata import open_voice, packaged_model
 from .common import InvalidSpeechInput
 from .transcriptions import router as transcription_router
 

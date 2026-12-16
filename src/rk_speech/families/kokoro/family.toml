@@ -1,0 +1,17 @@
+bucket = "HanzoHuang/kokoro-rknn-bucket"
+private = true
+
+[defaults]
+max_input_length = 320
+
+[runtime]
+apt = ["espeak-ng"]
+
+[profiles.kokoro-convonly]
+apt = ["espeak-ng"]
+prepare = "build_support.prepare"
+build_requirements = ["onnx==1.18.0"]
+backend = "convonly"
+
+[profiles.kokoro-zh]
+requirements = "kokoro-zh.txt"

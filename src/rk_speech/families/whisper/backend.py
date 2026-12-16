@@ -66,3 +66,6 @@ class WhisperBase:
                 break
             generated.append(token)
         return b"".join(self.vocab.get(token, b"") for token in generated).decode("utf-8", errors="replace").strip()
+
+
+open_model = WhisperBase

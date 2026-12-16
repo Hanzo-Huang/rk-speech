@@ -1,0 +1,8 @@
+bucket = "HanzoHuang/matcha-rknn-bucket"
+private = true
+
+[defaults]
+max_input_length = 320
+
+[runtime]
+apt = ["espeak-ng"]

@@ -1,6 +1,5 @@
 """Build model images and select the GitHub Actions matrix."""
 import argparse
-import ctypes
 import hashlib
 import json
 import re
@@ -9,12 +8,12 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
-from importlib import import_module
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-from .registry import engine_factory, engine_profile, packaged_model, read_json, variants
+from ..metadata import read_json
+from .config import engine_profile, variants
 
 
 def matrix(model: str, include_private: bool, publish: bool):
@@ -118,9 +117,9 @@ def fetch_bundle(entry: dict, directory: Path, token: str):
         path = download(entry["url"], row["path"], root, token, row["sha256"])
         if row.get("size") is not None and path.stat().st_size != row["size"]:
             raise ValueError(f"Bundle file size mismatch: {path}")
-    checksums[manifest_name] = bundle["manifest_sha256"]
-    entry["sha256"] = {f"bundle/{name}": value for name, value in checksums.items()}
-    entry["files"] = sorted([*entry["sha256"], *bundle.get("generated_files", [])])
+    bundled_files = {f"bundle/{name}" for name in checksums}
+    bundled_files.add(f"bundle/{manifest_name}")
+    entry["files"] = sorted(bundled_files.union(bundle.get("generated_files", [])))
 
 
 def fetch(engine: str, model: str, version: str, output: Path):
@@ -149,12 +148,19 @@ def fetch(engine: str, model: str, version: str, output: Path):
                         *profile["build_requirements"]], check=True)
         subprocess.run([sys.executable, "-m", f"rk_speech.families.{family.name}.{prepare}",
                         str(directory)], check=True)
-    (output / "model.json").write_text(json.dumps(entry), encoding="utf-8")
+    fields = (
+        "id", "engine", "task", "model", "name", "url", "language", "language_name",
+        "languages", "language_selection", "max_input_length", "max_seconds", "processor", "files",
+    )
+    metadata = {key: entry[key] for key in fields if key in entry}
+    if entry.get("bundle"):
+        metadata["bundle"] = {"manifest_sha256": entry["bundle"]["manifest_sha256"]}
+    (output / "model.json").write_text(json.dumps(metadata), encoding="utf-8")
 
 
 def runtime(engine: str, output: Path):
     family, profile = engine_profile(engine)
-    package = Path(__file__).parent
+    package = Path(__file__).parents[1]
     output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(family / profile.get("requirements", "requirements.txt"), output / "requirements.txt")
     (output / "apt-packages").write_text("\n".join(profile.get("apt", [])), encoding="utf-8")
@@ -167,33 +173,18 @@ def runtime(engine: str, output: Path):
     app_families = app / "families"
     app_families.mkdir()
     shutil.copyfile(family.parent / "__init__.py", app_families / "__init__.py")
-    shutil.copytree(family, app_families / family.name,
-                    ignore=shutil.ignore_patterns("variants", "conversion", "__pycache__"))
-
-
-def check(engine: str, model: str, root: Path):
-    from .app import WEB, app
-
-    entry = packaged_model(root)
-    assert entry["id"] == model and entry["engine"] == engine
-    assert {path.name for path in root.iterdir() if path.is_dir()} == {model}
-    paths = [root / model / name for name in entry["files"]]
-    assert all(path.stat().st_size > 0 for path in paths)
-    graphs = [path for path in paths if path.suffix == ".rknn"]
-    assert graphs, f"{engine} has no NPU graph"
-    for graph in graphs:
-        with graph.open("rb") as stream:
-            assert stream.read(4) == b"RKNN", f"Invalid RKNN header in {graph}"
-    ctypes.CDLL("librknnrt.so")
-    import_module("rknnlite.api")
-    engine_factory(engine)
-    api = app.openapi()["paths"]
-    if entry.get("task") == "stt":
-        assert (WEB / "transcribe.html").is_file()
-        assert "multipart/form-data" in api["/v1/audio/transcriptions"]["post"]["requestBody"]["content"]
+    backend = profile.get("backend", "backend")
+    if not backend.isidentifier():
+        raise ValueError(f"Invalid backend module: {backend!r}")
+    target = app_families / family.name
+    target.mkdir()
+    shutil.copyfile(family / "__init__.py", target / "__init__.py")
+    if (family / backend).is_dir():
+        shutil.copytree(family / backend, target / backend, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
     else:
-        assert (WEB / "index.html").is_file()
-        assert "audio/wav" in api["/v1/audio/speech"]["post"]["responses"]["200"]["content"]
+        shutil.copyfile(family / f"{backend}.py", target / f"{backend}.py")
+    selection = {"engine": engine, "module": f"{family.name}.{backend}"}
+    (app / "backend.json").write_text(json.dumps(selection), encoding="utf-8")
 
 
 def main():
@@ -216,11 +207,6 @@ def main():
     app.add_argument("--engine", required=True)
     app.add_argument("--output", type=Path, required=True)
 
-    smoke = commands.add_parser("check", help="Check a packaged image without initializing the NPU")
-    smoke.add_argument("--engine", required=True)
-    smoke.add_argument("--model", required=True)
-    smoke.add_argument("--root", type=Path, default=Path("/app/models"))
-
     args = parser.parse_args()
     try:
         if args.command == "list":
@@ -232,8 +218,6 @@ def main():
             fetch(args.engine, args.model, args.rknn_version, args.output)
         elif args.command == "runtime":
             runtime(args.engine, args.output)
-        elif args.command == "check":
-            check(args.engine, args.model, args.root)
     except ValueError as error:
         parser.error(str(error))
 

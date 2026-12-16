@@ -1,0 +1,10 @@
+path = "rk3576/eng/default"
+name = "MMS English"
+language = "en-US"
+language_name = "English"
+publish = false
+
+[artifacts]
+"encoder.rknn" = "c402f5863916605960a36d0ce20243a62fb0e4adf816b40c4e7a989cb32f18a2"
+"decoder.rknn" = "898e95ad5ab5856a36c32a22f4034d43c72cb0b73e1cab2e65ef1f6ef1106f88"
+"README.md" = "116a345c1f51103b5109248b5d0328a6d6483efa98db0d85ce80efdaa976118f"
