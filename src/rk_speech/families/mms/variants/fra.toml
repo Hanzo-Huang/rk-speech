@@ -1,0 +1,15 @@
+path = "rk3576/fra/hybrid-v1"
+name = "MMS French (experimental)"
+language = "fr"
+language_name = "French"
+publish = false
+manual_only = true
+processor = "CPU + NPU"
+
+[artifacts]
+"config.json" = "d76f3cad35e24a6d10f9d65d833555b7ab8020d8fa8d30eb5d70070ef15ae315"
+"decoder.rknn" = "f5cc17435bcc2ee4e698c6fab31d923de1ebe0fac34ec8d68ef3eafc5a6ea6f1"
+"encoder.onnx" = "1d42845c175534db9f08dcbfe0d594b6c9580530a0a37991b694beba9c4ed515"
+"README.md" = "48e710874e3c06840724067f7e65dd4cad13a00a2fe6fbabab624e679ec3d84d"
+"runtime.json" = "45ae2ca22b54d09aa31f55b2f3866dd0059f5a6104297736704dbdc545f4c663"
+"vocab.json" = "d11c7389cb4eec1237a964f18ed1973a47c8b6db6ad0726c065dd2ade6a9c5eb"

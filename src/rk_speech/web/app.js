@@ -2,6 +2,8 @@ const form = document.querySelector("#speech");
 const text = document.querySelector("#text");
 const count = document.querySelector("#count");
 const voice = document.querySelector("#voice");
+const speaker = document.querySelector("#speaker");
+const speakerField = document.querySelector("#speaker-field");
 const speed = document.querySelector("#speed");
 const generate = document.querySelector("#generate");
 const status = document.querySelector("#status");
@@ -12,8 +14,11 @@ const curl = document.querySelector("#curl");
 const copy = document.querySelector("#copy");
 const copyStatus = document.querySelector("#copy-status");
 const scripts = {
-  "en-US": "Hello from RK Speech. This speech was generated on a Rockchip device.",
-  "zh-CN": "你好，这段语音是在瑞芯微设备上生成的。",
+  en: "Hello from RK Speech. This speech was generated on a Rockchip device.",
+  zh: "你好，这段语音是在瑞芯微设备上生成的。",
+  es: "Hola desde RK Speech. Esta voz se generó en un dispositivo Rockchip.",
+  fr: "Bonjour de RK Speech. Cette voix a été générée sur un appareil Rockchip.",
+  nan: "Lí hó, góa sī Tâi-oân lâng.",
 };
 
 let audioUrl;
@@ -34,12 +39,21 @@ function updateSample() {
   const selected = voices.find((entry) => entry.id === voice.value);
   if (!selected) return;
   text.maxLength = selected.max_input_length;
-  const sample = scripts[selected.language] || "Hello from RK Speech.";
+  const sample = scripts[selected.language.split("-")[0]] || "Hello from RK Speech.";
   if (!text.value || text.value === lastSample) text.value = sample;
   lastSample = sample;
+  const speakers = selected.speakers || [];
+  speaker.replaceChildren(...speakers.map((item) => new Option(item.name, item.id)));
+  speakerField.hidden = !speakers.length;
+  speakerField.parentElement.classList.toggle("has-speakers", Boolean(speakers.length));
   updateCount();
+  updateCurl(sample);
+}
 
-  const payload = JSON.stringify({ model, voice: selected.id, input: sample });
+function updateCurl(sample = text.value) {
+  const body = { model, voice: voice.value, input: sample };
+  if (!speakerField.hidden) body.speaker_id = Number(speaker.value);
+  const payload = JSON.stringify(body).replaceAll("'", "'\\''");
   curl.textContent = [
     `curl ${location.origin}/v1/audio/speech`,
     "  -H 'Content-Type: application/json'",
@@ -70,8 +84,12 @@ async function loadVoices() {
   }
 }
 
-text.addEventListener("input", updateCount);
+text.addEventListener("input", () => {
+  updateCount();
+  if (model) updateCurl();
+});
 voice.addEventListener("change", updateSample);
+speaker.addEventListener("change", () => updateCurl());
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(curl.textContent);
@@ -103,7 +121,10 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/v1/audio/speech", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, voice: voice.value, input: text.value, speed: Number(speed.value) }),
+      body: JSON.stringify({
+        model, voice: voice.value, input: text.value, speed: Number(speed.value),
+        ...(!speakerField.hidden && { speaker_id: Number(speaker.value) }),
+      }),
     });
     if (!response.ok) {
       const problem = await response.json().catch(() => ({}));

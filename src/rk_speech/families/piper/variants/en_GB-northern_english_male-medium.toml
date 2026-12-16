@@ -1,0 +1,12 @@
+path = "en/en_GB/northern_english_male/medium"
+name = "Northern English Male"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "feafc06dcac6be02e6f302303ebba55b60dff9e40735a8169bbf3768c99b10d4"
+"decoder_rk3576.rknn" = "af1c956bf2898fbe227172e1a4c983541e6328fc3fac774a358c3436f77c787b"
+"config.json" = "ca53cca51f63f81c5cb1fb9ce7ba872c0ca3be5cf0dc0d27115bde376618357c"
+"MODEL_CARD" = "75661c3a50c0ba82b32b3a438e54103d8dfe5bbe8fbb864ac687a040e79948bb"

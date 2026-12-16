@@ -1,0 +1,12 @@
+path = "en/en_US/sam/medium"
+name = "Sam"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "c3cb79453c4f6a025a0643f7277eaa10388c6117b8f5c6574f61d3e1266118db"
+"decoder_rk3576.rknn" = "db4b877c01221f841e50b3fb5ed1bee251741b16d4caba6df723b37cd167cac5"
+"config.json" = "3c182d0662ae26fa531257183e4d568c178b17c24701ac35ee119e8304b48887"
+"MODEL_CARD" = "37dd0ccae2a39c9ad24ed43d277b71826b4f221f212a3f6754d3a960530450b5"

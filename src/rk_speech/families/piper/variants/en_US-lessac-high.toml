@@ -1,0 +1,12 @@
+path = "en/en_US/lessac/high"
+name = "Lessac"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "4465cca9e4cde6ede2c05e0dd8c71a572e657b20bb3bda3ea26945435ca03aa1"
+"decoder_rk3576.rknn" = "8ec14421f56bd3af97f6b4ea0f032019cecbd83b41661a16cd56d14a06d9a7d6"
+"config.json" = "cfca12129d745285afbb6b22335d1a3471a00f1c114f4348a62ca24f3bf1c3f7"
+"MODEL_CARD" = "7671826d947a0ffc11dd76af0bd890d93e956b00358696ad71348f21aa827100"

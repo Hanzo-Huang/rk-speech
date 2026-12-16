@@ -1,0 +1,12 @@
+path = "en/en_US/bryce/medium"
+name = "Bryce"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "ea7a397360268163a7c086645de2891f9cf4f46eeaee2f9a062e384a7e5e3215"
+"decoder_rk3576.rknn" = "05d1c71a9974be77a9ea5f752a45e5b36231c2b8d42728b5a7d41d51623c8773"
+"config.json" = "7609b52cb210d56a0eaaf6aaeb3e5b2d230fd6f5a48659bdf1c073a7de7ee78a"
+"MODEL_CARD" = "96042c4ddbd405f6e40e2938b069987f4016a35832114bbefed1ed04242ee532"

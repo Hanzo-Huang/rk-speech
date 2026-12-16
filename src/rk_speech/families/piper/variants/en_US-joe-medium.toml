@@ -1,0 +1,12 @@
+path = "en/en_US/joe/medium"
+name = "Joe"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "707e9187ad269619e66d9f73b41e4cc736a61aed47df4ecfaf7fc90f7c4c43f1"
+"decoder_rk3576.rknn" = "e7602bc4f5b85674f7290f37f6078ee9895a013b3c6c4dd26440b0d774d50689"
+"config.json" = "08dcc4a534427cb0a5e861713c3de219a2efd71626484b12106955785109afbd"
+"MODEL_CARD" = "d38223ba9381592ee7aeee49da1b61047121db1ad1761973ce0b88ff3e14041b"

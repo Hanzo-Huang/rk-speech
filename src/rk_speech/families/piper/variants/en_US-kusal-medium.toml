@@ -1,0 +1,12 @@
+path = "en/en_US/kusal/medium"
+name = "Kusal"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "35f7f2161e242785321f77ca7d0e9762a4951f4773e645199cbd9420e9652f28"
+"decoder_rk3576.rknn" = "36375cded25d234c4ae2627605fccb52d12d8333ff8c4ef3ac3ad6935bef5a77"
+"config.json" = "cfca12129d745285afbb6b22335d1a3471a00f1c114f4348a62ca24f3bf1c3f7"
+"MODEL_CARD" = "a454839f8e027b64aa4be40edb33d7fb4dd17cb9cab6d406a872c130f35ba763"

@@ -1,0 +1,12 @@
+path = "en/en_US/arctic/medium"
+name = "Arctic"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "6bd53241acea9a3261689563e8f29a80ec87ce97fb2c09ab358eb9b330712274"
+"decoder_rk3576.rknn" = "e99467380f497363bf4022722b8f4b83374a144ded43721c3f66f79188ea3ee8"
+"config.json" = "bf71327dc9d2cd93e805f7887d519970d72c60a481f6a710c81484b7b40e1b68"
+"MODEL_CARD" = "791f25701640291365e1799966565fa4e388c4c96b5ae478e8f6b74b6e6e22b0"

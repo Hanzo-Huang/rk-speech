@@ -1,0 +1,12 @@
+path = "en/en_US/john/medium"
+name = "John"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "3e4fa7660e95021fea0e047a609fc7d3c82543fca62368c88929910f9280ad7d"
+"decoder_rk3576.rknn" = "123a2cdf8ac6511a776a6b5ba37581702fdb40ec94c4d6c15b0cbe17da58c237"
+"config.json" = "af60f177b6b550f3d7a302720c0fb89e7f94a82b5dca464775ef63b1c69ba09a"
+"MODEL_CARD" = "a056da65cd70dcbda96fc3420fe8d3442dbf3c8b75f49cdf800a715b42e299d1"

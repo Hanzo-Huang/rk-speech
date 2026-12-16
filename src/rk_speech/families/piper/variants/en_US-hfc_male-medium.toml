@@ -1,0 +1,12 @@
+path = "en/en_US/hfc_male/medium"
+name = "Hfc Male"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "243b5cdf95144f63affb67f413cafc8521a4d0dd52b4d5a4568ed16b080d06bc"
+"decoder_rk3576.rknn" = "0c0b44350bbf72f74b1e5ccee3ac56757f404b3652a537d66194b9ae99097580"
+"config.json" = "a12360471d3531dcbccfb46a86609d45d057cd6d4829913a907e951b69fdd157"
+"MODEL_CARD" = "acd9f3607969454dead836c1939d4906a7b7b618f38dfd2c282856d13e4e968c"

@@ -1,0 +1,12 @@
+path = "fr/fr_FR/upmc/medium"
+name = "Upmc"
+language = "fr-FR"
+language_name = "French"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "b9b2ee0fbf71bea1f2eda375cd608c2a7fef4ed5a4b8e165645b5152c603ab80"
+"decoder_rk3576.rknn" = "5229f6fd23c73ef8f8f9dcf413c760f553dc4a705ec05b4e43c57335b05d23df"
+"config.json" = "d433ead3e583b6bd0ce3ef04112fd2df2236d4a9904675313b8248ae5ab8f63d"
+"MODEL_CARD" = "cf1ac7309e0e04bb159b7e6ae80bc8f66bfce9bdfb3e62ae93a6f57e210ab98a"

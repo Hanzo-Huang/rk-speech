@@ -1,0 +1,12 @@
+path = "en/en_GB/vctk/medium"
+name = "Vctk"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "8beb773bafaa4fb5f6286c68f738417932f7fa8e822f5afd36a3aafa28d25a12"
+"decoder_rk3576.rknn" = "86e1117a1dd60b268993ab2a523f034fa5a567b0305589b7d846997253db5cc9"
+"config.json" = "f1165df46cf3f3f5eb2e69360beffb7a06555b40db372302ccb4f4411624062d"
+"MODEL_CARD" = "53ec6b1fd90d9125d5bebac55261efd27f7e8d6dc962f605a5b5f796df2ec7fb"

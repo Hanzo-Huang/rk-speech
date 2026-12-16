@@ -1,0 +1,13 @@
+path = "en/en_GB/aru/medium"
+name = "Aru"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "f72b29eec81172cc606dde26c4d13f61e375061f205d0a705e7789e290bb4a9d"
+"decoder_rk3576.rknn" = "9d85ab5b24f7ef2f5371b1976991f6a64166983a4d50eb1edb0ced401a1348c3"
+"config.json" = "ce80ffd431ea2a9523448d879c5217bd7b79f953b2d264bdf23c15629462b2b3"
+"MODEL_CARD" = "b9a880778b6cc58330e78f862ba3554836f4ac9194f613533dbfdf28fce0a7ff"
+"LICENSE" = "244ff21a910baf28bcb27b1975620a79d2be8611815ecc599f08eb06dd6f000e"

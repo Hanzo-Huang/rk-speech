@@ -1,0 +1,12 @@
+path = "en/en_US/hfc_female/medium"
+name = "Hfc Female"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "99611e53b5f38f949944a55d1c71adf51c640e010620bf45c9f1fc3509dbf145"
+"decoder_rk3576.rknn" = "9955e4b2fd0218027ac6d4c329e7d589343915bbd2a80672dbb8b784e413b658"
+"config.json" = "9240d019b2d9bdaef013350029b46cccb3dceacf0ee7f356c7e4adc86d41afe9"
+"MODEL_CARD" = "108e287f2128ef724e67b0e7b5f886c3f9b5ec7eaa0e07554b815d7d683c4fc3"

@@ -1,0 +1,12 @@
+path = "en/en_US/lessac/low"
+name = "Lessac"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "6fb30bcfacf35c4e706951c27a8821bb25f6b61bfc41e73eb42fadced521f3de"
+"decoder_rk3576.rknn" = "701c1c4aca8eef55ea01db59c33bbbb2e313120c4ec167b8d6cd82c1e703faed"
+"config.json" = "66a92af8b4b1377c46819b93b28f6896a436defe0e92abd7517810304ca9cba0"
+"MODEL_CARD" = "f4f5b5ab354ab71dd2c71b571bcd0879b259ddfabaa5169b968a60427d0b73f3"

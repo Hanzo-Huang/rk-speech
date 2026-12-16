@@ -1,0 +1,11 @@
+path = "en/en_US/kristin/medium"
+name = "Kristin"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "e196fa1837d789358c48266b32450419b8556d35b423e32cf214868205398b7b"
+"decoder_rk3576.rknn" = "95e48fede2206ae2b1c9aaeadea7d332f58d98c69fa3636c7761114df7889757"
+"config.json" = "0e14c424454818737ce1b3bfd6ad6507651f07fb98fccb8c9759d6e01206d9ef"
+"MODEL_CARD" = "8c181b1d5f7d8152b914faab941fcbe6b8f0495e63e5189d6f27b8c68c8393fc"

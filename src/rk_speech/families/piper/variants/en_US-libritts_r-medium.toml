@@ -1,0 +1,12 @@
+path = "en/en_US/libritts_r/medium"
+name = "Libritts R"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "97b6ce0e42f4aed5bb7e502af0bf525bc5d446565083fe07141814748ed4a156"
+"decoder_rk3576.rknn" = "2a4a99919f6ca1f639d7016ec88f919227041c03b12972fc007e420ca8a485b4"
+"config.json" = "119118e510d0b8a7a0c8649a0668640d6db9b00239e874169d964853a8d15848"
+"MODEL_CARD" = "0ccde6927e5bb4d743f4ea39618a9387ba18cca3351220a8a9cfdbc68b30fcb9"

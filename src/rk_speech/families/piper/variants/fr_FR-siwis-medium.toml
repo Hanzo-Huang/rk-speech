@@ -1,0 +1,13 @@
+path = "fr/fr_FR/siwis/medium"
+name = "Siwis"
+language = "fr-FR"
+language_name = "French"
+manual_only = true
+publish = false
+default_for_locale = true
+
+[artifacts]
+"encoder.onnx" = "9ebb608d29c5d97e0fa7a964c637002a27230909df6d9f7f11e74dd955a04fc1"
+"decoder_rk3576.rknn" = "ec48b14ac343037668904b5812c774ddea31a9382d6a6637576d5600c59c97e5"
+"config.json" = "b037e3d2fd92599ace95e71aee5f91964d46e07ca7a11a2a39f330873e504056"
+"MODEL_CARD" = "bd8b8d079d4d3d2c4cc20345889bbcd586d72f021a132f93357a763eb5232cce"

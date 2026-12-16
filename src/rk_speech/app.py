@@ -53,6 +53,7 @@ class SpeechRequest(BaseModel):
     input: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
     voice: Annotated[str, StringConstraints(min_length=1, max_length=128)]
     speed: float = Field(default=1.0, ge=0.5, le=2.0)
+    speaker_id: int | None = Field(default=None, ge=0)
     response_format: Literal["wav"] = "wav"
 
 
@@ -86,6 +87,8 @@ def voices():
         raise HTTPException(404, "This image serves transcription.")
     voice = {key: entry[key] for key in ("id", "name", "language", "language_name", "url")}
     voice |= {"sample_rate": app.state.voice.sample_rate, "max_input_length": entry["max_input_length"]}
+    if speakers := getattr(app.state.voice, "speakers", None):
+        voice["speakers"] = speakers
     return {"model": entry["engine"], "processor": entry.get("processor", "NPU"), "voices": [voice]}
 
 
@@ -108,9 +111,17 @@ async def speech(body: SpeechRequest):
     if len(body.input) > entry["max_input_length"]:
         raise HTTPException(422, f'This model accepts up to {entry["max_input_length"]} characters.')
 
+    if body.speaker_id is not None:
+        speakers = getattr(app.state.voice, "speakers", None) or []
+        if not any(speaker["id"] == body.speaker_id for speaker in speakers):
+            raise HTTPException(422, "Speaker unavailable. See GET /v1/audio/voices.")
+
     try:
         loop = asyncio.get_running_loop()
-        wav = await loop.run_in_executor(app.state.worker, app.state.voice.wav, body.input, body.speed)
+        args = (body.input, body.speed)
+        if body.speaker_id is not None:
+            args += (body.speaker_id,)
+        wav = await loop.run_in_executor(app.state.worker, app.state.voice.wav, *args)
     except InvalidSpeechInput as error:
         raise HTTPException(422, str(error)) from error
     except Exception as error:

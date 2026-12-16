@@ -1,0 +1,11 @@
+path = "en/en_GB/cori/medium"
+name = "Cori"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "7e48f526c05bccb71c0b036b3e51ed458bfb0524b0e0583c23be79f39b7fd736"
+"decoder_rk3576.rknn" = "c1e84fb9cfe1c50c739261b5df88c740392274c83189cb8365c3e9bb73deb40a"
+"config.json" = "4e4e862c06be95e268cb2edeb18eed39b4fc51c515d808ed3c51404f20e96fea"
+"MODEL_CARD" = "30ce2a4a293e8de6524ea84acf636cf4e2449660dea0a3e5c912e92e67092055"

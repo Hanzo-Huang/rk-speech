@@ -81,7 +81,7 @@ def download(base: str, name: str, directory: Path, token: str, checksum: str):
     request = Request(url)
     if token:
         request.add_unredirected_header("Authorization", f"Bearer {token}")
-    for attempt in range(3):
+    for attempt in range(6):
         try:
             print(f"Downloading {url}", flush=True)
             with urlopen(request, timeout=120) as response, temporary.open("wb") as output:
@@ -97,9 +97,9 @@ def download(base: str, name: str, directory: Path, token: str, checksum: str):
             return target
         except (OSError, ValueError):
             temporary.unlink(missing_ok=True)
-            if attempt == 2:
+            if attempt == 5:
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(min(2 ** attempt, 15))
 
 
 def fetch_bundle(entry: dict, directory: Path, token: str):

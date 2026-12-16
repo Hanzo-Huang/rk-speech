@@ -1,0 +1,15 @@
+path = "rk3576/nan/hybrid-v1"
+name = "MMS Min Nan (experimental)"
+language = "nan"
+language_name = "Taiwanese Hokkien (Min Nan)"
+publish = false
+manual_only = true
+processor = "CPU + NPU"
+
+[artifacts]
+"config.json" = "c93b297485f9951839987900c60d8c41f5eae27342bf8908fdd65b245860b360"
+"decoder.rknn" = "da40ea1f37e467b72fbff054e72a15bcbfd83bd76fcee5d46c24321dd7d3f8c3"
+"encoder.onnx" = "a81b02a24bd905a8ebe4552e9d7f391f6d02cb9329eeae4479c0dc2ab237a5e9"
+"README.md" = "c3058a922c9a2aaff8a8789d9926ecee0cda5156cc206b4bd1457fee3e993e40"
+"runtime.json" = "c9491f9cef5809768efcb0d033effda82e57e54b999d915958021e29e8053073"
+"vocab.json" = "627673755f3cf0e3b3113ab53f781422a7b3cb4df4f1193ebe94b939992badf1"

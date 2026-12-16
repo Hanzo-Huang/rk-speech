@@ -1,0 +1,12 @@
+path = "en/en_US/ryan/medium"
+name = "Ryan"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "baeb02e70ce495a66cb7b53ab2b9e5c7f9481955527e2b6dd2df9c50ca647be6"
+"decoder_rk3576.rknn" = "56df4e5a84425c61fa3f86cd0a3ad68b0079f3e65761f56d4c3ed3cd29d921e0"
+"config.json" = "cfca12129d745285afbb6b22335d1a3471a00f1c114f4348a62ca24f3bf1c3f7"
+"MODEL_CARD" = "3a24ae5f7aa856199f338ad9af784cda796734f397f7e1b4a1bd3c07d06945b1"

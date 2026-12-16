@@ -1,0 +1,13 @@
+path = "en/en_GB/jenny_dioco/medium"
+name = "Jenny (Dioco)"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "2ef43b19023787d626514661dca37da71d8673fee0f99b0e6a92e1628aca335b"
+"decoder_rk3576.rknn" = "7659378550d299de4c580f0a35ff53f92dcb4de6ef6d196fa86dab8918f50502"
+"config.json" = "58e0def0fa4ea655d6dcf257d9f0c91986c91ba8563d9e76b1e6559f5e385738"
+"MODEL_CARD" = "bc8aec32196ab14f46260ab6e002cf004b0793ddd7886011145fe00106e20d45"
+"LICENSE" = "dd31ba715260e6225ba4f0bd1053f48dffd3857bbfb337e7326ffae6d53458bd"

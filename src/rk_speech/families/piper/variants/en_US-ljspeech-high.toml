@@ -1,0 +1,11 @@
+path = "en/en_US/ljspeech/high"
+name = "Ljspeech"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "f27b9fc50e956758414fcdc52edf0028c59d671b19fc9dc08aaaddbc5fa3fd52"
+"decoder_rk3576.rknn" = "59b61dd1a76f71361f37756083f916134de9e60cab07034e7c7655c020f7a155"
+"config.json" = "067dd857dcd936c91f17840683a9f97711a61bb646cbc7d372bf6f0587769392"
+"MODEL_CARD" = "0a84f7d76f230cf8658c1939e5a629c6643eb829ba6e57ec649992bb48da0e82"

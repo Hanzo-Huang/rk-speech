@@ -1,0 +1,11 @@
+path = "fr/fr_FR/mls/medium"
+name = "Mls"
+language = "fr-FR"
+language_name = "French"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "cb6875bf474ed1fa55daf225373500655e8c9ea09c587a9dbbb1e53a679e720e"
+"decoder_rk3576.rknn" = "b0be428c606c589a2b8dd77f2bed2487248550ec1749bc73d8da75b9c7ece32c"
+"config.json" = "252b0b0a6e4cc4949e23eccb956f9c779986c32f934f2f7e2191e5fdc2edca61"
+"MODEL_CARD" = "443ca90f1ed8e57d9fb802da6dc19c302d5d9b51ddbfbf27a17f3fb5c37ad154"

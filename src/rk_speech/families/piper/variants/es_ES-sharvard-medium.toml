@@ -1,0 +1,12 @@
+path = "es/es_ES/sharvard/medium"
+name = "Sharvard"
+language = "es-ES"
+language_name = "Spanish (Spain)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "ab92173fcd21141ae046afe6b5b872428f9c8f82f367dfbbff369f799427c392"
+"decoder_rk3576.rknn" = "11af7fbead2a480e9fa009f6ccf84f4c4ce4ebb47cf8be2b92d7c88f0eb7fb09"
+"config.json" = "1484642f80cc2953de1e18619342a325845e1a454999058656ce2fa84ee220d8"
+"MODEL_CARD" = "37655314d08fe8a0900abc628d3bcbee48ffbdd8fad9306b89525a0ada20fefc"

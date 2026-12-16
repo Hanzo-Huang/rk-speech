@@ -1,0 +1,12 @@
+path = "en/en_GB/semaine/medium"
+name = "Semaine"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "bbdd7e0d97dc8c6b01d1a9fa27562dcf1dc42511e2bf1edb7b392ed8f6905eb7"
+"decoder_rk3576.rknn" = "9121b1d55340485876c87e8f2ec5bc08d1fa65d706daf1acefc4c6381aecd205"
+"config.json" = "deb3684319c1e83c5812f793de0e043d54e52a8e2c06a08f915fea76bf9889b8"
+"MODEL_CARD" = "d3c370c9c73b69347f9487cc24b0cfa5f2a400c47d209f0aa4ce20123562e46d"

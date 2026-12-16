@@ -17,6 +17,14 @@ class RknnPiperVoice(PiperVoice):
     def sample_rate(self) -> int:
         return self.config.sample_rate
 
+    @property
+    def speakers(self) -> list[dict]:
+        if self.config.num_speakers <= 1:
+            return []
+        names = {index: name for name, index in (self.config.speaker_id_map or {}).items()}
+        return [{"id": index, "name": names.get(index, str(index))}
+                for index in range(self.config.num_speakers)]
+
     @classmethod
     def open(cls, directory: Path):
         config = PiperConfig.from_dict(json.loads((directory / "config.json").read_text()))
@@ -94,9 +102,9 @@ class RknnPiperVoice(PiperVoice):
             raise InvalidSpeechInput("Enter text with pronounceable characters for this voice.")
         return np.concatenate(chunks).astype(np.float32, copy=False)
 
-    def wav(self, text: str, speed: float) -> bytes:
+    def wav(self, text: str, speed: float, speaker_id: int | None = None) -> bytes:
         output = io.BytesIO()
-        options = SynthesisConfig(length_scale=self.config.length_scale / speed)
+        options = SynthesisConfig(speaker_id=speaker_id, length_scale=self.config.length_scale / speed)
         with wave.open(output, "wb") as stream:
             stream.setparams((1, 2, self.config.sample_rate, 0, "NONE", "not compressed"))
             self.synthesize_wav(text, stream, syn_config=options, set_wav_format=False)

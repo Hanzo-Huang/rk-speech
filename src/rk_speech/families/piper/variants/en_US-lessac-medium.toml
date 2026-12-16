@@ -1,0 +1,12 @@
+path = "en/en_US/lessac/medium"
+name = "Lessac"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "0f9fee06411a3d272eacc2f6cf5fa0e261d9a528dba75aa63dc17c44fbb99602"
+"decoder_rk3576.rknn" = "02073f3f2a4998f35e4771cc326618e9f075b30239ec59a7713787a91d7ada7c"
+"config.json" = "578e14fd9fd349f14f6754eaab7cfd5c0c0bc67d701e1f13cd37420e31c90830"
+"MODEL_CARD" = "ce49eb457742208166d399a40cdec2c7fa9db77960930031564ab56f12882645"

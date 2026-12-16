@@ -1,0 +1,11 @@
+path = "en/en_US/ljspeech/medium"
+name = "Ljspeech"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "e41f094953ce9df00e424eaa083505485c81f42ad289b87ed8d2b65d339b3229"
+"decoder_rk3576.rknn" = "e882e2abc4f0706da03061bd5ace74ab6398a401407447434e5e7b773e3cea23"
+"config.json" = "854155811f0334519486568b09d9d2d53f15b328eb22607aec35b25a8f37942f"
+"MODEL_CARD" = "fbee1529c89d36b3fe76d7e9f3f832dce17f44900a52d76a9bda735654766b4d"

@@ -56,20 +56,22 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Private source |
 | `mms-tts-eng:rk3576` | English | Encoder and decoder | Build only · private source |
 | `mms-tts-spa:rk3576` | Spanish | Decoder | Build only · private source · experimental |
+| `mms-tts-fra:rk3576` | French | Decoder | Build only · private source · experimental |
+| `mms-tts-nan:rk3576` | Min Nan, romanized | Decoder | Build only · private source · experimental |
 | `whisper-base:rk3576` | English or Mandarin · up to 20 s | Encoder and decoder | Private source |
 | `zipformer-bilingual:rk3576` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Private source |
 | `sensevoice-small:rk3576` | English or Mandarin · up to 20 s | Encoder | Build only · private source |
 
-Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images from the same build share runtime layers, so Docker can reuse them when you pull another voice.
+Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images share runtime layers, so Docker can reuse them when you pull another voice.
 
-The [model family folders](src/rk_speech/families/) contain one TOML file per tested variant. The [Piper model repository](https://huggingface.co/HanzoHuang/Piper-RKNN2) contains all 34 available RK3576 voice bundles. Amy and Huayan passed board tests. The remaining 32 voices await individual validation and registration.
+The [model family folders](src/rk_speech/families/) contain one TOML file per tested variant. All 34 bundles in the [Piper model repository](https://huggingface.co/HanzoHuang/Piper-RKNN2) passed offline speech smoke tests. Select additional variants by model ID in a local or manual CI build. Some variants remain build-only pending license review. See [Piper validation](src/rk_speech/families/piper/validation.md).
 
 <details>
 <summary>What we tested on RK3576</summary>
 
 Offline inference checks used a Seeed reComputer RK3576 devkit with RKNN runtime 2.3.2. The assembled Xiaobei image generated a Mandarin WAV through the offline API. The test ran from the exported image filesystem in RAM because the board’s disk was full. SenseVoice board tests covered English and Mandarin. Piper, Matcha and Kokoro use CPU ONNX Runtime for some stages.
 
-MMS Spanish uses a CPU ONNX encoder and an RKNN decoder. Short and longer Spanish prompts generated intelligible speech in offline API tests on the devkit. The staged Docker image passed startup, web page, voice listing, and speech checks. A clean build from the project Dockerfile is pending.
+MMS Spanish uses a CPU ONNX encoder and an RKNN decoder. Short and longer Spanish prompts generated intelligible speech in offline API tests on the devkit. French and Min Nan hybrid bundles passed startup, web, voice listing and speech smoke checks on the board. Their native-speaker listening quality remains unverified. Min Nan requires romanized text with tone marks. [MMS validation](src/rk_speech/families/mms/validation.md)
 
 Kokoro Heart Fast moved the final waveform convolutions to the NPU. On the same two English prompts, its median generation times were **5.72 s for 4.0 s of audio** and **7.41 s for 5.2 s of audio**. Kokoro Heart took 11.40 s and 15.79 s for those prompts, generating 4.0 s and 5.6 s of audio. Each median uses three runs after warmup. Heart Fast’s CPU prefix uses six ONNX Runtime threads. The original Heart CPU session uses two. Whisper recovered the words in all six Heart Fast benchmark clips. Very short prompts can return HTTP 422 when they fall below the supported duration profile. [RKVoice Stream ConvOnly backend](https://github.com/suharvest/rkvoice-stream/blob/2a30410f73aa7faf53e70abdc9f36624d19c18fe/docs/kokoro-convonly.md)
 
@@ -89,6 +91,8 @@ curl --fail-with-body http://localhost:8080/v1/audio/speech \
 ```
 
 Use `GET /v1/audio/voices` on a TTS container to find its model name, case-sensitive voice ID, sample rate, and text limit. WAV is the default response. The API accepts `speed` from `0.5` to `2.0`. Model-specific duration limits still apply.
+
+Multispeaker Piper bundles also return a `speakers` list. Set `speaker_id` to one of its IDs in the speech request, or select a speaker in the browser.
 
 **Transcribe a WAV with Whisper Base** on port 8081.
 
@@ -138,7 +142,7 @@ Each family has a repository under Hugging Face **Models** with a README and fol
 | SenseVoice | [SenseVoice-RKNN2](https://huggingface.co/HanzoHuang/SenseVoice-RKNN2) |
 | Kokoro and Heart Fast | [Kokoro-RKNN2](https://huggingface.co/HanzoHuang/Kokoro-RKNN2) |
 
-The MMS-TTS repository contains tested English and Spanish bundles. Failed French and Spanish all-RKNN conversions are preserved in its private archive and excluded from builds. Other upstream MMS languages have no converted bundles here.
+The MMS-TTS repository contains English, Spanish, French and Min Nan bundles. Failed French and Spanish all-RKNN conversions are preserved in its private archive and excluded from builds. [Upstream MMS](https://huggingface.co/facebook/mms-tts) lists over 1,100 languages, each with a separate checkpoint. This project covers only the four listed above.
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 

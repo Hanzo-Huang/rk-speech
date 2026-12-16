@@ -1,0 +1,13 @@
+path = "es/es_MX/ald/medium"
+name = "Ald"
+language = "es-MX"
+language_name = "Spanish (Mexico)"
+manual_only = true
+publish = false
+default_for_locale = true
+
+[artifacts]
+"encoder.onnx" = "fa68bb984ae0123679b129ec727cd74bdaa3781f1bf540ba03dcb293f00a974f"
+"decoder_rk3576.rknn" = "0d3170aec0c500d982f62a364f5d37edc105dff317bbbaf61149d8aa09c7b261"
+"config.json" = "74f1f2ae3fd7b57b4b4b41573ca75de6248ec4ae1f36bc8115f52ea5f058918f"
+"MODEL_CARD" = "1f0694ceb3f1e78c1e2ee0e2d5da40f19f965bc638e1b4fb4fca9bdca420d713"

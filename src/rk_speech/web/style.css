@@ -43,6 +43,7 @@ textarea { width: 100%; min-height: 9rem; padding: .85rem; resize: vertical; lin
 textarea, select { border: 1px solid #8ea9b9; border-radius: .45rem; background: #f9fbfc; }
 select { width: 100%; min-height: 2.8rem; margin-top: .35rem; padding: .5rem .65rem; }
 .form-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem; align-items: end; margin-top: 1rem; }
+.form-foot.has-speakers { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) auto auto; }
 button { min-height: 2.8rem; padding: .5rem .95rem; border: 1px solid transparent; border-radius: .45rem; background: var(--accent); color: white; font-weight: 700; cursor: pointer; }
 button:hover:not(:disabled) { background: #004356; }
 button:disabled { background: #dae4eb; color: #435668; cursor: default; }
@@ -64,7 +65,7 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding-block
   .output { border-inline-start: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 34rem) {
-  .form-foot { grid-template-columns: minmax(0, 1fr) auto; }
+  .form-foot, .form-foot.has-speakers { grid-template-columns: minmax(0, 1fr) auto; }
   #generate { grid-column: 1 / -1; }
   .top-inner { flex-wrap: wrap; column-gap: 1.5rem; row-gap: 0; }
 }

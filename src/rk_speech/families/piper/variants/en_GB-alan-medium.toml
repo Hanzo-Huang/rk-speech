@@ -1,0 +1,13 @@
+path = "en/en_GB/alan/medium"
+name = "Alan"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+publish = false
+default_for_locale = true
+
+[artifacts]
+"encoder.onnx" = "1c9f7c6187b71154087580a891ea67e79e55b0964a5be2a8aaaff8c64843ac23"
+"decoder_rk3576.rknn" = "e8618d590d453df8a30edaef9b40c62d6db56820ee720784b23f31d62f96d0ea"
+"config.json" = "58e0def0fa4ea655d6dcf257d9f0c91986c91ba8563d9e76b1e6559f5e385738"
+"MODEL_CARD" = "abcbc3e961124398911436acd9eaaa0ab167cdf221d5a24146aa08732c52630f"

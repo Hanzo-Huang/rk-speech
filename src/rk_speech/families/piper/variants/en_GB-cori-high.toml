@@ -1,0 +1,11 @@
+path = "en/en_GB/cori/high"
+name = "Cori"
+language = "en-GB"
+language_name = "English (UK)"
+manual_only = true
+
+[artifacts]
+"encoder.onnx" = "e96a2e52d5fa84fb0004e762e31b03dd270e9ae5673bd202eae39745d8cd0fb0"
+"decoder_rk3576.rknn" = "a28d4c0ea047d4f4285def69f51b4bf2b3665243ed7325b1b9040ea39baa55c2"
+"config.json" = "f5b6fcfb80e0436462d16fe9a798b156be5c39054abf5369f138525b77514fca"
+"MODEL_CARD" = "136e7bd168b6c35b4a5df01a0253297e5773b5775ceae0af5160f264aa58208f"

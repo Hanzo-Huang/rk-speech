@@ -1,0 +1,12 @@
+path = "en/en_US/l2arctic/medium"
+name = "L2Arctic"
+language = "en-US"
+language_name = "English (US)"
+manual_only = true
+publish = false
+
+[artifacts]
+"encoder.onnx" = "e3a1167a5c886aa4e02d550e26d62f16dbf5a04c225bbaba967f0e35a4031e61"
+"decoder_rk3576.rknn" = "f16812003dd6d2854babbf746687dd5ed219dffd444348205ce154034701afa7"
+"config.json" = "c15ef78d5802f735f409487f273ca8c3bb6e08c6421d478b72f0ef89308e7251"
+"MODEL_CARD" = "23b87cd6d134dae7bb4faac7ba8f6013b9e412d7a56e28099d2338e20a8b5cb2"
