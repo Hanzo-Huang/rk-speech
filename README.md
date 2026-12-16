@@ -62,7 +62,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 
 Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images from the same build share runtime layers, so Docker can reuse them when you pull another voice.
 
-The [model family folders](src/rk_speech/families/) contain one TOML file per tested variant. Piper's tested voices are Amy and Huayan.
+The [model family folders](src/rk_speech/families/) contain one TOML file per tested variant. The [Piper model repository](https://huggingface.co/HanzoHuang/Piper-RKNN2) contains all 34 available RK3576 voice bundles. Amy and Huayan passed board tests. The remaining 32 voices await individual validation and registration.
 
 <details>
 <summary>What we tested on RK3576</summary>
@@ -126,7 +126,7 @@ Pull requests and pushes to `main` build public-source variants selected for bat
 
 ### Model sources and conversion
 
-Each family has a repository under Hugging Face **Models** with a README and one folder per tested variant. Docker downloads the selected folder’s files from a pinned model repository revision and checks their SHA-256 hashes. Sign in to browse private model repositories.
+Each family has a repository under Hugging Face **Models** with a README and folders for its variants. Docker downloads the selected folder’s files from a pinned model repository revision and checks their SHA-256 hashes. Sign in to browse private model repositories.
 
 | Family | Hugging Face model repository |
 | --- | --- |
@@ -137,6 +137,8 @@ Each family has a repository under Hugging Face **Models** with a README and one
 | Matcha | [Matcha-TTS-RKNN2](https://huggingface.co/HanzoHuang/Matcha-TTS-RKNN2) |
 | SenseVoice | [SenseVoice-RKNN2](https://huggingface.co/HanzoHuang/SenseVoice-RKNN2) |
 | Kokoro and Heart Fast | [Kokoro-RKNN2](https://huggingface.co/HanzoHuang/Kokoro-RKNN2) |
+
+The MMS-TTS repository contains tested English and Spanish bundles. Failed French and Spanish all-RKNN conversions are preserved in its private archive and excluded from builds. Other upstream MMS languages have no converted bundles here.
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 

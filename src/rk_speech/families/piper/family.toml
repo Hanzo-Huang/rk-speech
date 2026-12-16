@@ -1,5 +1,5 @@
 model_repo = "HanzoHuang/Piper-RKNN2"
-revision = "9591af5555488c3e50d56602cfc922606c82d291"
+revision = "6c72f7633a595900da66bd025e6dd8320bff46e0"
 voice_tags = true
 
 [defaults]

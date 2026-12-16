@@ -1,5 +1,5 @@
 model_repo = "HanzoHuang/MMS-TTS-RKNN2"
-revision = "f6a113dfae9abb128dbb5a925214661a355f5371"
+revision = "02911b16698e612f965a653651dc0e4230b7ad17"
 engine = "mms-tts"
 private = true
 
