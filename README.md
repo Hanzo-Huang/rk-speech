@@ -122,7 +122,7 @@ Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. Fo
 3. Enable **Publish** to push eligible images to GHCR. Set the packages intended for anonymous pulls to public in GitHub Packages. The job summary prints a Docker command for each published image.
 4. Verify an anonymous pull and run the printed command on an RK3576 before announcing the release.
 
-Pull requests and pushes to `main` build public-source entries selected for batch CI. Entries marked `manual_only` require an explicit ID. The workflow checks the bundled RKNN graphs, runtime imports, API schema, and shared layers within each build group. A clean hosted Actions run and anonymous GHCR pull are still pending. [Build workflow](.github/workflows/build.yml)
+Pull requests and pushes to `main` build public-source entries selected for batch CI. Entries marked `manual_only` require an explicit ID. The workflow checks the bundled RKNN graphs, runtime imports, API schema, and shared layers within each build group. The first hosted ARM64 build passed for Piper Amy and Huayan. GHCR publication and an anonymous pull are still pending. [Build workflow](.github/workflows/build.yml) · [First hosted build](https://github.com/Hanzo-Huang/rk-speech/actions/runs/49706419780)
 
 ### Model sources and conversion
 
