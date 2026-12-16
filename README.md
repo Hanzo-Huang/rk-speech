@@ -62,7 +62,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 
 Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images from the same build share runtime layers, so Docker can reuse them when you pull another voice.
 
-The [catalog](models/catalog.json) includes the models that passed board inference checks. Piper's tested voices are Amy and Huayan.
+The [model family folders](src/rk_speech/families/) contain one JSON file per tested variant. Piper's tested voices are Amy and Huayan.
 
 <details>
 <summary>What we tested on RK3576</summary>
@@ -113,20 +113,20 @@ docker buildx build --platform linux/arm64 --load \
   -t rk-speech/piper:rk3576-en-us .
 ```
 
-Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. For another model, use its `engine` and `id` from the [model catalog](models/catalog.json). For private sources, export a Hugging Face read token as `HF_TOKEN` and add `--secret id=hf_token,env=HF_TOKEN` to the build. The token is used during the build only.
+Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. To list the build arguments for other models, run `PYTHONPATH=src python3 -m rk_speech.packaging list`. Each line is `SPEECH_ENGINE/MODEL_ID`. For private sources, export a Hugging Face read token as `HF_TOKEN` and add `--secret id=hf_token,env=HF_TOKEN` to the build. The token is used during the build only.
 
 ### Publish with GitHub Actions
 
-1. On the default branch, open **Actions → Build RK Speech images → Run workflow**. Enter a catalog ID such as `en_US-amy-medium` for the first release, or leave it blank for a batch.
+1. On the default branch, open **Actions → Build RK Speech images → Run workflow**. Enter a model ID such as `en_US-amy-medium` or use `piper/en_US-amy-medium` to select it by engine. Leave the input blank for a batch.
 2. To include private-source models in a batch or in a release, add the `HF_TOKEN` repository secret and enable **Include private**. Only select models whose weights you can redistribute in a container.
 3. Enable **Publish** to push eligible images to GHCR. Set the packages intended for anonymous pulls to public in GitHub Packages. The job summary prints a Docker command for each published image.
 4. Verify an anonymous pull and run the printed command on an RK3576 before announcing the release.
 
-Pull requests and pushes to `main` build public-source entries selected for batch CI. Entries marked `manual_only` require an explicit ID. The workflow checks the bundled RKNN graphs, runtime imports, API schema, and shared layers within each build group. The first hosted ARM64 build passed for Piper Amy and Huayan. GHCR publication and an anonymous pull are still pending. [Build workflow](.github/workflows/build.yml) · [First hosted build](https://github.com/Hanzo-Huang/rk-speech/actions/runs/49706419780)
+Pull requests and pushes to `main` build public-source variants selected for batch CI. Variants marked `manual_only` require an explicit ID. The workflow checks the bundled RKNN graphs, runtime imports, API schema, and shared layers within each build group. [Build workflow](.github/workflows/build.yml)
 
 ### Model sources and conversion
 
-Model artifacts live in one Hugging Face bucket per family. Open the links below or look under **Buckets** on Hugging Face. Each variant has a directory with the files needed for its image. Sign in with an account that has access to browse private buckets. The Docker build fetches the catalog’s selected files and checks their configured hashes.
+Model artifacts live in one Hugging Face bucket per family. Each variant has a bucket path with the files its image needs. Sign in with an account that has access to browse private buckets. Docker reads the variant file, downloads the selected assets from Hugging Face, and checks their hashes.
 
 | Family | Artifact bucket |
 | --- | --- |
@@ -140,4 +140,8 @@ Model artifacts live in one Hugging Face bucket per family. Open the links below
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
 
-For conversion scripts, artifact uploads and the board test process, see [AGENTS.md](AGENTS.md) and [tools/conversion](tools/conversion/).
+### Add a voice, language, or size
+
+Copy a nearby variant file in its family's `variants/` folder. The filename gives the model ID. Set the new Hugging Face path, voice or language details, and artifact hashes. For example, Piper Amy is defined in [en_US-amy-medium.json](src/rk_speech/families/piper/variants/en_US-amy-medium.json).
+
+Each family keeps its backend, dependencies, and shared build settings together. The API and browser interface are shared across families. Docker includes the selected family's code and one model bundle per image. See [AGENTS.md](AGENTS.md) for adding a family and validating a model on the board.

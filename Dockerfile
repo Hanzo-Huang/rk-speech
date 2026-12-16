@@ -1,34 +1,34 @@
 # syntax=docker/dockerfile:1
 ARG RKNN_VERSION=2.3.2
 ARG SPEECH_ENGINE=piper
-FROM --platform=$BUILDPLATFORM python:3.11-slim-bookworm AS models
+FROM --platform=$BUILDPLATFORM python:3.11-slim-bookworm AS configuration
 WORKDIR /build
-COPY models/catalog.json scripts/download_models.py ./
-COPY tools/conversion/extract_kokoro_prefix.py ./
-ARG RKNN_VERSION
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY src/rk_speech/ ./rk_speech/
 ARG SPEECH_ENGINE
+RUN python -m rk_speech.packaging runtime --engine "$SPEECH_ENGINE" --output /runtime
+
+FROM configuration AS models
+ARG RKNN_VERSION
 ARG PIPER_VOICE=en_US-amy-medium
 ARG MODEL_ID
 RUN --mount=type=secret,id=hf_token \
-    python download_models.py --catalog catalog.json --output /models \
-    --engine "$SPEECH_ENGINE" --voice "${MODEL_ID:-$PIPER_VOICE}" --rknn-version "$RKNN_VERSION"
-RUN if [ "$SPEECH_ENGINE" = kokoro-convonly ]; then \
-    python -m pip install --no-cache-dir onnx==1.18.0 \
-    && python extract_kokoro_prefix.py /models/heart-fast/bundle/generator-dynamic-hardened.onnx /models/heart-fast/kokoro-prefix-ort.onnx; \
-    fi
+    python -m rk_speech.packaging fetch --output /models \
+    --engine "$SPEECH_ENGINE" --model "${MODEL_ID:-$PIPER_VOICE}" --rknn-version "$RKNN_VERSION"
 
 FROM python:3.11-slim-bookworm AS runtime
 ARG TARGETARCH
 ARG RKNN_VERSION
-ARG SPEECH_ENGINE
 LABEL org.opencontainers.image.title="RK Speech"
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
 
-COPY requirements/base.txt requirements/${SPEECH_ENGINE}.txt ./requirements/
+COPY requirements.txt ./requirements/base.txt
+COPY --from=configuration /runtime/requirements.txt /runtime/apt-packages ./requirements/
 RUN test "$TARGETARCH" = arm64 \
     && apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl libatomic1 libdrm2 libgomp1 \
+    && xargs -r apt-get install -y --no-install-recommends < requirements/apt-packages \
     && rm -rf /var/lib/apt/lists/* \
     && upstream="https://raw.githubusercontent.com/airockchip/rknn-toolkit2/v${RKNN_VERSION}" \
     && wheel="rknn_toolkit_lite2-${RKNN_VERSION}-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl" \
@@ -36,15 +36,11 @@ RUN test "$TARGETARCH" = arm64 \
         "$upstream/rknpu2/runtime/Linux/librknn_api/aarch64/librknnrt.so" -o /usr/lib/librknnrt.so \
     && curl --fail --silent --show-error --location --retry 5 --retry-all-errors --connect-timeout 25 \
         "$upstream/rknn-toolkit-lite2/packages/$wheel" -o "/tmp/$wheel" \
-    && python -m pip install -r "requirements/$SPEECH_ENGINE.txt" "/tmp/$wheel" \
+    && python -m pip install -r requirements/base.txt -r requirements/requirements.txt "/tmp/$wheel" \
     && python -m pip check \
     && rm "/tmp/$wheel"
-RUN if [ "$SPEECH_ENGINE" = matcha ] || [ "$SPEECH_ENGINE" = kokoro ] || [ "$SPEECH_ENGINE" = kokoro-convonly ]; then \
-    apt-get update && apt-get install -y --no-install-recommends espeak-ng \
-    && rm -rf /var/lib/apt/lists/*; fi
-
 FROM runtime AS app
-COPY rk_speech/ ./rk_speech/
+COPY --from=configuration /runtime/app/ ./
 COPY --from=models /models /app/models
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=45s \

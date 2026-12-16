@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       voice:
-        description: Model ID from models/catalog.json (empty selects all eligible models)
+        description: Model ID or engine/model-id (empty selects all eligible models)
         type: string
       include_private:
         description: Include private Hugging Face weights in the batch, including in published images
@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 jobs:
-  catalog:
+  plan:
     runs-on: ubuntu-24.04
     outputs:
       groups: ${{ steps.matrix.outputs.groups }}
@@ -35,30 +35,14 @@ jobs:
           INCLUDE_PRIVATE: ${{ inputs.include_private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
           PUBLISH: ${{ inputs.publish }}
         run: |
-          voices=$(jq -ce --arg voice "$VOICE" --arg include "$INCLUDE_PRIVATE" --arg publish "$PUBLISH" '
-            def slug: ascii_downcase | gsub("_"; "-");
-            [.[] | {id, engine, rknn_version, private: (.private // false), manual_only: (.manual_only // false),
-                    publishable: ((.private != true or $include == "true") and .publish != false)} +
-              (if .engine == "piper" then
-                {package: "piper", tag: ("rk3576-" + (.id | slug)),
-                 alias: (if .default_for_locale then "rk3576-" + (.language | slug) else "" end)}
-              else
-                {package: (.engine + "-" + (.id | slug)), tag: "rk3576", alias: ""}
-              end)]
-            | ([.[] | .package as $p | (.tag, .alias) | select(. != "") | $p + ":" + .]) as $refs
-            | if ($refs | length) != ($refs | unique | length) then error("Duplicate image tag") else . end
-            | map(select(if $voice == "" then (.manual_only == false and (.private == false or $include == "true")) else .id == $voice end))
-            | if length == 0 then error("Unknown model ID") else . end
-            | if $publish == "true" then map(select(.publishable)) else . end
-            | if length == 0 then error("No selected model is eligible for publication. Check model terms and private-weight settings.") else . end
-          ' models/catalog.json)
-          groups=$(jq -c 'group_by([.engine, .rknn_version, .private, .publishable])
-            | map({engine: .[0].engine, rknn_version: .[0].rknn_version,
-                   private: .[0].private, publishable: .[0].publishable, voices: .})' <<< "$voices")
+          args=(--model "$VOICE")
+          if [[ "$INCLUDE_PRIVATE" == true ]]; then args+=(--include-private); fi
+          if [[ "$PUBLISH" == true ]]; then args+=(--publish); fi
+          groups=$(PYTHONPATH=src python3 -m rk_speech.packaging matrix "${args[@]}")
           printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
 
   build:
-    needs: catalog
+    needs: plan
     name: Build ${{ matrix.group.engine }} (RKNN ${{ matrix.group.rknn_version }})
     runs-on: ubuntu-24.04-arm
     permissions:
@@ -73,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: ${{ fromJSON(needs.catalog.outputs.groups) }}
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -119,8 +103,8 @@ jobs:
               exit 1
             fi
             shared_layers=$layers
-            docker run --rm --network none -i -e "VOICE_ID=$voice" -e SPEECH_ENGINE --entrypoint python "$image" \
-              - < scripts/check_image.py
+            docker run --rm --network none --entrypoint python "$image" \
+              -m rk_speech.packaging check --engine "$SPEECH_ENGINE" --model "$voice"
           done < <(jq -r '.[] | [.id, .package, .tag] | @tsv' <<< "$VOICES")
 
       - name: Sign in to GHCR

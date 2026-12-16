@@ -9,5 +9,4 @@ __pycache__/
 *.safetensors
 *.pt
 *.pth
-/models/*
-!/models/catalog.json
+/models/

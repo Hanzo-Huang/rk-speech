@@ -1,0 +1,18 @@
+{
+  "path": "rk3576/spa/hybrid-v1",
+  "name": "MMS Spanish (experimental)",
+  "language": "es",
+  "language_name": "Spanish",
+  "max_input_length": 99,
+  "publish": false,
+  "manual_only": true,
+  "processor": "CPU + NPU",
+  "artifacts": {
+    "config.json": "97449dd4dfd6013796475b4aee479356779ac95df59b1dcc8dec1d720ef21275",
+    "decoder.rknn": "dd762f4e3e7a6346e2880e655817964ff879b497bde33479f7206196b7f82d70",
+    "encoder.onnx": "f82202720c05373c4c373ba690b89c551d190786a7361046639ae52da4954edc",
+    "README.md": "2dc7cfeeee05ec074229aeda4add1c4cdbc2065aab7f1ddae051e221315b7f20",
+    "runtime.json": "62417dba5d3a14a78ff81fa0b9a5b725ab6c413ab51206c189f47544028cdf34",
+    "vocab.json": "8054192bfa6dd0fea97def00ced0826ad5043c727785c5546e93efcbd9b70579"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "bucket": "HanzoHuang/mms-tts-rknn-bucket",
+  "rknn_version": "2.3.2",
+  "default_engine": "mms-tts",
+  "private": true,
+  "engines": {
+    "mms-tts": {
+      "factory": "backend:open_model"
+    }
+  }
+}

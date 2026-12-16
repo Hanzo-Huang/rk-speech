@@ -1,0 +1,11 @@
+{
+  "bucket": "HanzoHuang/zipformer-rknn-bucket",
+  "rknn_version": "2.3.2",
+  "default_engine": "zipformer",
+  "private": true,
+  "engines": {
+    "zipformer": {
+      "factory": "backend:Zipformer"
+    }
+  }
+}

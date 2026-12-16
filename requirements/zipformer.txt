@@ -1,4 +1,0 @@
--r base.txt
-scipy==1.15.3
-python-multipart==0.0.22
-kaldi-native-fbank==1.23.3
