@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RK Speech | Local Text-to-Speech for Rockchip RK3576</title>
+  <meta name="description" content="Run local text-to-speech on Rockchip RK3576. Generate and download WAV audio in your browser or integrate local speech through the RK Speech REST API.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/" aria-label="RK Speech home"><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> RK Speech</a>
+      <nav aria-label="Main"><a href="#studio">Studio</a><a href="#api">REST API</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="platform">Rockchip RK3576 <span></span> <b id="processor"></b></p>
+      <h1 id="title">Text to speech</h1>
+      <p>Generate speech locally on the RK3576. Listen in your browser or download a WAV file.</p>
+    </section>
+    <section id="studio" class="studio" aria-label="Speech studio">
+      <form id="speech">
+        <div class="field-head"><label for="text">Script</label><span id="count">0 / 2000</span></div>
+        <textarea id="text" name="input" rows="6" maxlength="2000" required placeholder="Type the words you want to hear."></textarea>
+        <div class="form-foot">
+          <div class="voice-field">
+            <label for="voice">Voice</label>
+            <select id="voice" name="voice" required disabled><option value="">Loading voices…</option></select>
+          </div>
+          <div>
+            <label for="speed">Speed</label>
+            <select id="speed" name="speed">
+              <option value="0.75">0.75×</option><option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+            </select>
+          </div>
+          <button id="generate" type="submit" disabled>Generate speech</button>
+        </div>
+      </form>
+      <div class="output">
+        <h2>Audio preview</h2>
+        <p id="status" role="status">Loading voices…</p>
+        <div id="result" hidden>
+          <audio id="audio" controls preload="metadata" aria-label="Generated speech"></audio>
+          <a id="download" download="speech.wav">Download WAV</a>
+        </div>
+      </div>
+    </section>
+    <section id="api" class="api" aria-labelledby="api-title">
+      <div>
+        <h2 id="api-title">REST API</h2>
+        <p>Send text and a voice ID to the speech endpoint. The response is a WAV file.</p>
+        <div class="api-links">
+          <a href="/openapi.json">OpenAPI schema</a>
+          <a href="/v1/audio/voices">Voice catalog</a>
+        </div>
+      </div>
+      <div class="example"><pre><code id="curl">POST /v1/audio/speech</code></pre><button id="copy" type="button" hidden>Copy cURL</button><span id="copy-status" role="status"></span></div>
+    </section>
+  </main>
+  <footer class="shell">RK Speech <span>Local speech AI</span></footer>
+</body>
+</html>

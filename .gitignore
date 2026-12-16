@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.onnx
+*.rknn
+*.ckpt
+*.wav
+*.safetensors
+*.pt
+*.pth
+/models/*
+!/models/catalog.json

@@ -1,0 +1,143 @@
+# RK Speech
+
+Offline text-to-speech and speech recognition for Rockchip RK3576. Start a Docker container, then generate speech or transcribe a WAV in your browser or through the REST API. Each ARM64 image bundles one model, its runtime, and the web interface. Inference uses the NPU and works offline after the image is pulled.
+
+[Quick start](#quick-start) · [Models](#models) · [API](#api) · [Build and publish](#build-and-publish)
+
+## Quick start
+
+Use an RK3576 board with 64-bit Linux, a working Rockchip NPU driver, and Docker.
+
+> **Pre-release.** The GHCR commands below use the planned `hanzo-huang/rk-speech` namespace. For the first release, use the image reference printed by GitHub Actions after publication. You can also [build Piper locally](#build-locally) today.
+
+Run Piper Amy on a Seeed reComputer RK3576 devkit.
+
+```sh
+sudo docker run -d --name rk-tts --restart unless-stopped --privileged \
+  --device /dev/dri/card2 --device /dev/dri/renderD130:/dev/dri/renderD129 \
+  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \
+  -p 8080:8080 ghcr.io/hanzo-huang/rk-speech/piper:rk3576-en-us
+```
+
+Open `http://<board-ip>:8080`, enter some text, and play or download the generated WAV. For speech recognition, use `ghcr.io/hanzo-huang/rk-speech/whisper-base:rk3576`, change the container name to `rk-stt`, and map `8081:8080` to run both services on one board. Open `http://<board-ip>:8081` and upload a WAV.
+
+The service has no authentication. Use a trusted LAN or bind the published port to localhost with `-p 127.0.0.1:8080:8080`.
+
+<details>
+<summary>NPU device setup and startup troubleshooting</summary>
+
+The command uses the device paths observed on the test devkit. On another board, find the NPU card and render node.
+
+```sh
+for device in /sys/class/drm/card[0-9]* /sys/class/drm/renderD*; do
+  case "$(readlink "$device/device/driver")" in
+    */RKNPU) printf '/dev/dri/%s\n' "${device##*/}" ;;
+  esac
+done
+```
+
+Substitute the host paths in the two `--device` arguments. Keep `/dev/dri/renderD129` as the container-side render path. The tested setup used `--privileged` and the read-only device-tree mount for RKNN initialization.
+
+Run `curl -fsS http://localhost:8080/healthz` on the board to check readiness. If the container exits during startup, use `sudo docker logs rk-tts` to see the error.
+
+</details>
+
+## Models
+
+Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Public source** and **private source** describe where Actions downloads the weights. **Build only** means the workflow skips publication for that model.
+
+| Image suffix | Language or voice | NPU stage | Release setting |
+| --- | --- | --- | --- |
+| `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
+| `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
+| `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Private source |
+| `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · private source |
+| `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · private source · experimental |
+| `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Private source |
+| `mms-tts-eng:rk3576` | English | Encoder and decoder | Build only · private source |
+| `mms-tts-spa:rk3576` | Spanish | Decoder | Build only · private source · experimental |
+| `whisper-base:rk3576` | English or Mandarin · up to 20 s | Encoder and decoder | Private source |
+| `zipformer-bilingual:rk3576` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Private source |
+| `sensevoice-small:rk3576` | English or Mandarin · up to 20 s | Encoder | Build only · private source |
+
+Piper’s short tags select the default voice for a locale. To pin a specific voice, use its full tag, such as `piper:rk3576-en-us-amy-medium`. Piper images from the same build share runtime layers, so Docker can reuse them when you pull another voice.
+
+The [catalog](models/catalog.json) includes the models that passed board inference checks. Piper's tested voices are Amy and Huayan.
+
+<details>
+<summary>What we tested on RK3576</summary>
+
+Offline inference checks used a Seeed reComputer RK3576 devkit with RKNN runtime 2.3.2. The assembled Xiaobei image generated a Mandarin WAV through the offline API. The test ran from the exported image filesystem in RAM because the board’s disk was full. SenseVoice board tests covered English and Mandarin. Piper, Matcha and Kokoro use CPU ONNX Runtime for some stages.
+
+MMS Spanish uses a CPU ONNX encoder and an RKNN decoder. Short and longer Spanish prompts generated intelligible speech in offline API tests on the devkit. The staged Docker image passed startup, web page, voice listing, and speech checks. A clean build from the project Dockerfile is pending.
+
+Kokoro Heart Fast moved the final waveform convolutions to the NPU. On the same two English prompts, its median generation times were **5.72 s for 4.0 s of audio** and **7.41 s for 5.2 s of audio**. Kokoro Heart took 11.40 s and 15.79 s for those prompts, generating 4.0 s and 5.6 s of audio. Each median uses three runs after warmup. Heart Fast’s CPU prefix uses six ONNX Runtime threads. The original Heart CPU session uses two. Whisper recovered the words in all six Heart Fast benchmark clips. Very short prompts can return HTTP 422 when they fall below the supported duration profile. [RKVoice Stream ConvOnly backend](https://github.com/suharvest/rkvoice-stream/blob/2a30410f73aa7faf53e70abdc9f36624d19c18fe/docs/kokoro-convonly.md)
+
+</details>
+
+## API
+
+Run the examples on the board, or replace `localhost` with its IP address.
+
+**Generate a WAV with Piper Amy** on port 8080.
+
+```sh
+curl --fail-with-body http://localhost:8080/v1/audio/speech \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"piper","voice":"en_US-amy-medium","input":"Hello from Rockchip."}' \
+  --output speech.wav
+```
+
+Use `GET /v1/audio/voices` on a TTS container to find its model name, case-sensitive voice ID, sample rate, and text limit. WAV is the default response. The API accepts `speed` from `0.5` to `2.0`. Model-specific duration limits still apply.
+
+**Transcribe a WAV with Whisper Base** on port 8081.
+
+```sh
+curl --fail-with-body http://localhost:8081/v1/audio/transcriptions \
+  -F file=@speech.wav -F model=whisper-base -F language=en
+```
+
+The response has a `text` field. Upload a mono or stereo 16-bit PCM WAV sampled at 8–48 kHz. Whisper defaults to `en` and also accepts `zh`. Zipformer accepts both languages in the same audio. SenseVoice defaults to automatic detection and accepts language hints `en` and `zh`.
+
+Every image provides `GET /healthz`, `GET /v1/models`, and `GET /openapi.json` on the same port as the web interface.
+
+## Build and publish
+
+### Build locally
+
+On a Linux ARM64 Docker builder, run this from the repository root.
+
+```sh
+docker buildx build --platform linux/arm64 --load \
+  --build-arg SPEECH_ENGINE=piper --build-arg MODEL_ID=en_US-amy-medium \
+  -t rk-speech/piper:rk3576-en-us .
+```
+
+Use the Quick start command with `rk-speech/piper:rk3576-en-us` as the image. For another model, use its `engine` and `id` from the [model catalog](models/catalog.json). For private sources, export a Hugging Face read token as `HF_TOKEN` and add `--secret id=hf_token,env=HF_TOKEN` to the build. The token is used during the build only.
+
+### Publish with GitHub Actions
+
+1. On the default branch, open **Actions → Build RK Speech images → Run workflow**. Enter a catalog ID such as `en_US-amy-medium` for the first release, or leave it blank for a batch.
+2. To include private-source models in a batch or in a release, add the `HF_TOKEN` repository secret and enable **Include private**. Only select models whose weights you can redistribute in a container.
+3. Enable **Publish** to push eligible images to GHCR. Set the packages intended for anonymous pulls to public in GitHub Packages. The job summary prints a Docker command for each published image.
+4. Verify an anonymous pull and run the printed command on an RK3576 before announcing the release.
+
+Pull requests and pushes to `main` build public-source entries selected for batch CI. Entries marked `manual_only` require an explicit ID. The workflow checks the bundled RKNN graphs, runtime imports, API schema, and shared layers within each build group. A clean hosted Actions run and anonymous GHCR pull are still pending. [Build workflow](.github/workflows/build.yml)
+
+### Model sources and conversion
+
+Model artifacts live in one Hugging Face bucket per family. Open the links below or look under **Buckets** on Hugging Face. Each variant has a directory with the files needed for its image. Sign in with an account that has access to browse private buckets. The Docker build fetches the catalog’s selected files and checks their configured hashes.
+
+| Family | Artifact bucket |
+| --- | --- |
+| Piper | [piper-voices-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/piper-voices-rknn-bucket) |
+| MMS-TTS | [mms-tts-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/mms-tts-rknn-bucket) |
+| Whisper | [whisper-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/whisper-rknn-bucket) |
+| Zipformer | [zipformer-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/zipformer-rknn-bucket) |
+| Matcha | [matcha-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/matcha-rknn-bucket) |
+| SenseVoice | [sensevoice-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/sensevoice-rknn-bucket) |
+| Kokoro and Heart Fast | [kokoro-rknn-bucket](https://huggingface.co/buckets/HanzoHuang/kokoro-rknn-bucket) |
+
+Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
+
+For conversion scripts, artifact uploads and the board test process, see [AGENTS.md](AGENTS.md) and [tools/conversion](tools/conversion/).

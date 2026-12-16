@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RK Speech | Offline Speech-to-Text for Rockchip RK3576</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/transcribe.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="/">RK Speech</a>
+      <nav aria-label="Main"><a href="/openapi.json">REST API</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="platform">Rockchip RK3576 <span></span> NPU</p>
+      <h1>Speech to text</h1>
+      <p id="limit">Upload a WAV file to transcribe it locally.</p>
+    </section>
+    <section class="studio" aria-label="Transcription studio">
+      <form id="transcription">
+        <label for="file">WAV file</label>
+        <input id="file" name="file" type="file" accept=".wav,audio/wav" required>
+        <div class="form-foot">
+          <div>
+            <label for="language">Language</label>
+            <select id="language" name="language" disabled></select>
+          </div>
+          <button id="submit" type="submit" disabled>Transcribe audio</button>
+        </div>
+      </form>
+      <div class="output">
+        <h2>Transcript</h2>
+        <p id="status" role="status">Loading model…</p>
+        <p id="transcript" hidden></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

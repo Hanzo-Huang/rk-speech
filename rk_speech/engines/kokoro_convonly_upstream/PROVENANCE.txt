@@ -1,0 +1,6 @@
+Vendored runtime support modules are from suharvest/rkvoice-stream.
+Upstream commit: 2a30410f73aa7faf53e70abdc9f36624d19c18fe.
+License: Apache-2.0. See https://www.apache.org/licenses/LICENSE-2.0.
+Only the Python modules required by the Kokoro ConvOnly backend and its
+frontend/runtime dependencies are included. No upstream model weights are
+vendored; the model bundle is downloaded from its pinned Hugging Face revision.

@@ -1,0 +1,156 @@
+name: Build RK Speech images
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Model ID from models/catalog.json (empty selects all eligible models)
+        type: string
+      include_private:
+        description: Include private Hugging Face weights in the batch, including in published images
+        type: boolean
+        default: false
+      publish:
+        description: Publish eligible images with bundled weights to GHCR from the default branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.matrix.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select models
+        id: matrix
+        env:
+          VOICE: ${{ inputs.voice }}
+          INCLUDE_PRIVATE: ${{ inputs.include_private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          voices=$(jq -ce --arg voice "$VOICE" --arg include "$INCLUDE_PRIVATE" --arg publish "$PUBLISH" '
+            def slug: ascii_downcase | gsub("_"; "-");
+            [.[] | {id, engine, rknn_version, private: (.private // false), manual_only: (.manual_only // false),
+                    publishable: ((.private != true or $include == "true") and .publish != false)} +
+              (if .engine == "piper" then
+                {package: "piper", tag: ("rk3576-" + (.id | slug)),
+                 alias: (if .default_for_locale then "rk3576-" + (.language | slug) else "" end)}
+              else
+                {package: (.engine + "-" + (.id | slug)), tag: "rk3576", alias: ""}
+              end)]
+            | ([.[] | .package as $p | (.tag, .alias) | select(. != "") | $p + ":" + .]) as $refs
+            | if ($refs | length) != ($refs | unique | length) then error("Duplicate image tag") else . end
+            | map(select(if $voice == "" then (.manual_only == false and (.private == false or $include == "true")) else .id == $voice end))
+            | if length == 0 then error("Unknown model ID") else . end
+            | if $publish == "true" then map(select(.publishable)) else . end
+            | if length == 0 then error("No selected model is eligible for publication. Check model terms and private-weight settings.") else . end
+          ' models/catalog.json)
+          groups=$(jq -c 'group_by([.engine, .rknn_version, .private, .publishable])
+            | map({engine: .[0].engine, rknn_version: .[0].rknn_version,
+                   private: .[0].private, publishable: .[0].publishable, voices: .})' <<< "$voices")
+          printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: catalog
+    name: Build ${{ matrix.group.engine }} (RKNN ${{ matrix.group.rknn_version }})
+    runs-on: ubuntu-24.04-arm
+    permissions:
+      contents: read
+      packages: write
+    env:
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && matrix.group.publishable && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+      SPEECH_ENGINE: ${{ matrix.group.engine }}
+      RKNN_VERSION: ${{ matrix.group.rknn_version }}
+      VOICES: ${{ toJSON(matrix.group.voices) }}
+      DOCKER_BUILD_RECORD_UPLOAD: ${{ !matrix.group.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.catalog.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+        id: builder
+
+      - name: Build and cache the shared runtime
+        uses: docker/build-push-action@v6
+        with:
+          builder: ${{ steps.builder.outputs.name }}
+          context: .
+          platforms: linux/arm64
+          target: runtime
+          outputs: type=cacheonly
+          build-args: |
+            SPEECH_ENGINE=${{ matrix.group.engine }}
+            RKNN_VERSION=${{ matrix.group.rknn_version }}
+          cache-from: ${{ !matrix.group.private && format('type=gha,scope=runtime-{0}-rk3576-{1}', matrix.group.engine, matrix.group.rknn_version) || '' }}
+          cache-to: ${{ !matrix.group.private && format('type=gha,mode=max,scope=runtime-{0}-rk3576-{1}', matrix.group.engine, matrix.group.rknn_version) || '' }}
+
+      - name: Build and check each model on the same builder
+        env:
+          BUILDER: ${{ steps.builder.outputs.name }}
+          HF_TOKEN: ${{ matrix.group.private && github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && secrets.HF_TOKEN || '' }}
+          SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          secret_args=()
+          if [[ -n "$HF_TOKEN" ]]; then
+            secret_args=(--secret id=hf_token,env=HF_TOKEN)
+          fi
+          shared_layers=
+          while IFS=$'\t' read -r voice package tag; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$package:$tag"
+            docker buildx build --builder "$BUILDER" --platform linux/arm64 --load --tag "$image" \
+              --build-arg "SPEECH_ENGINE=$SPEECH_ENGINE" --build-arg "RKNN_VERSION=$RKNN_VERSION" \
+              --build-arg "MODEL_ID=$voice" --no-cache-filter models \
+              --label "org.opencontainers.image.source=$SOURCE_URL" "${secret_args[@]}" .
+
+            # The final filesystem layer contains the model. All preceding layers must match.
+            layers=$(docker image inspect "$image" | jq -ce '.[0].RootFS.Layers[:-1] | select(length > 0)')
+            if [[ -n "$shared_layers" && "$layers" != "$shared_layers" ]]; then
+              echo "Runtime and application layers differ for $image" >&2
+              exit 1
+            fi
+            shared_layers=$layers
+            docker run --rm --network none -i -e "VOICE_ID=$voice" -e SPEECH_ENGINE --entrypoint python "$image" \
+              - < scripts/check_image.py
+          done < <(jq -r '.[] | [.id, .package, .tag] | @tsv' <<< "$VOICES")
+
+      - name: Sign in to GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish verified images
+        if: env.PUBLISH == 'true'
+        run: |
+          while IFS=$'\t' read -r package tag alias; do
+            image="ghcr.io/${GITHUB_REPOSITORY,,}/$package"
+            docker tag "$image:$tag" "$image:$tag-${GITHUB_SHA}"
+            docker push "$image:$tag-${GITHUB_SHA}"
+            docker push "$image:$tag"
+            if [[ -n "$alias" ]]; then
+              docker tag "$image:$tag" "$image:$alias"
+              docker push "$image:$alias"
+            fi
+            reference="$image:${alias:-$tag}"
+            {
+              printf '### %s\n\n' "$reference"
+              echo '```sh'
+              echo 'sudo docker run -d --restart unless-stopped --privileged \'
+              echo '  --device /dev/dri/card2 --device /dev/dri/renderD130:/dev/dri/renderD129 \'
+              echo '  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \'
+              printf '  -p 8080:8080 %s\n' "$reference"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done < <(jq -r '.[] | [.package, .tag, .alias] | @tsv' <<< "$VOICES")

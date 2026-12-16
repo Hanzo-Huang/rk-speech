@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!requirements/
+!requirements/*.txt
+!models/
+!models/catalog.json
+!scripts/
+!scripts/download_models.py
+!tools/
+!tools/conversion/
+!tools/conversion/extract_kokoro_prefix.py
+!rk_speech/
+!rk_speech/**
+**/__pycache__
