@@ -13,8 +13,11 @@ ARG RKNN_VERSION
 ARG PIPER_VOICE=en_US-amy-medium
 ARG MODEL_ID
 RUN --mount=type=secret,id=hf_token \
+    model="$MODEL_ID"; \
+    if [ -z "$model" ] && [ "$SPEECH_ENGINE" = piper ]; then model="$PIPER_VOICE"; fi; \
+    if [ -z "$model" ]; then echo "Set MODEL_ID for $SPEECH_ENGINE." >&2; exit 2; fi; \
     python -m rk_speech.build fetch --output /models \
-    --engine "$SPEECH_ENGINE" --model "${MODEL_ID:-$PIPER_VOICE}" --rknn-version "$RKNN_VERSION"
+    --engine "$SPEECH_ENGINE" --model "$model" --rknn-version "$RKNN_VERSION"
 
 FROM python:3.11-slim-bookworm AS runtime
 ARG TARGETARCH
@@ -25,7 +28,9 @@ WORKDIR /app
 
 COPY requirements.txt ./requirements/base.txt
 COPY --from=configuration /runtime/requirements.txt /runtime/apt-packages ./requirements/
-RUN test "$TARGETARCH" = arm64 \
+RUN if [ "$TARGETARCH" != arm64 ]; then \
+        echo "RK Speech requires --platform linux/arm64." >&2; exit 2; \
+    fi \
     && apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl libatomic1 libdrm2 libgomp1 \
     && xargs -r apt-get install -y --no-install-recommends < requirements/apt-packages \

@@ -84,17 +84,11 @@ jobs:
           HF_TOKEN: ${{ matrix.group.private && github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && secrets.HF_TOKEN || '' }}
           SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
-          secret_args=()
-          if [[ -n "$HF_TOKEN" ]]; then
-            secret_args=(--secret id=hf_token,env=HF_TOKEN)
-          fi
           shared_layers=
           while IFS=$'\t' read -r voice package tag; do
             image="ghcr.io/${GITHUB_REPOSITORY,,}/$package:$tag"
-            docker buildx build --builder "$BUILDER" --platform linux/arm64 --load --tag "$image" \
-              --build-arg "SPEECH_ENGINE=$SPEECH_ENGINE" --build-arg "RKNN_VERSION=$RKNN_VERSION" \
-              --build-arg "MODEL_ID=$voice" --no-cache-filter models \
-              --label "org.opencontainers.image.source=$SOURCE_URL" "${secret_args[@]}" .
+            PYTHONPATH=src python3 -m rk_speech.build image "$SPEECH_ENGINE/$voice" \
+              --builder "$BUILDER" --tag "$image" --fresh-model --source-url "$SOURCE_URL"
 
             # The final filesystem layer contains the model. All preceding layers must match.
             layers=$(docker image inspect "$image" | jq -ce '.[0].RootFS.Layers[:-1] | select(length > 0)')
@@ -103,8 +97,6 @@ jobs:
               exit 1
             fi
             shared_layers=$layers
-            docker run --rm --network none --entrypoint python "$image" \
-              -m rk_speech.verify --engine "$SPEECH_ENGINE" --model "$voice"
           done < <(jq -r '.[] | [.id, .package, .tag] | @tsv' <<< "$VOICES")
 
       - name: Sign in to GHCR

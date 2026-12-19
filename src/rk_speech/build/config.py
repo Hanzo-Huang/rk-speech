@@ -41,6 +41,19 @@ def variants():
             yield variant(path, spec, profiles), spec.get("voice_tags", False)
 
 
+def select_variant(selector: str) -> dict:
+    matches = [
+        entry for entry, _ in variants()
+        if selector in (entry["id"], f'{entry["engine"]}/{entry["id"]}')
+    ]
+    if not matches:
+        raise ValueError(f"Unknown model {selector!r}. Run the list command for model IDs.")
+    if len(matches) > 1:
+        choices = ", ".join(f'{entry["engine"]}/{entry["id"]}' for entry in matches)
+        raise ValueError(f"Ambiguous model {selector!r}. Choose one of {choices}.")
+    return matches[0]
+
+
 def variant(path: Path, spec: dict, profiles: dict):
     entry = {**spec.get("defaults", {}), **read_toml(path)}
     identity = path.stem
