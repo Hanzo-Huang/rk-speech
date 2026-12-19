@@ -4,7 +4,22 @@ Run text-to-speech or speech recognition offline on a Rockchip RK3576. Each Linu
 
 [Model coverage](docs/models.md) · [API examples](docs/api.md) · [Editing and releasing](docs/development.md)
 
-## Build and run Piper
+## Run from GitHub Container Registry
+
+Run Piper Amy on the Seeed reComputer RK3576 devkit. Docker pulls the image on first run. Package visibility controls whether users need to sign in.
+
+```sh
+sudo docker run -d --name rk-tts --restart unless-stopped --privileged \
+  --device /dev/dri/card2 --device /dev/dri/renderD130:/dev/dri/renderD129 \
+  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \
+  -p 8080:8080 ghcr.io/hanzo-huang/rk-speech/piper:rk3576-en-us
+```
+
+Open `http://<board-ip>:8080` to generate a WAV. Check readiness with `curl -fsS http://localhost:8080/healthz` on the board. The service has no authentication. Use a trusted network or bind the published port to localhost with `-p 127.0.0.1:8080:8080`.
+
+For speech recognition, use `ghcr.io/hanzo-huang/rk-speech/whisper-base:rk3576` with `--name rk-stt` and `-p 8081:8080`.
+
+## Build from source
 
 Use a Linux ARM64 machine with Docker Buildx. If you build on another machine, transfer the image to the RK3576 with `docker save` and `docker load`.
 
@@ -14,16 +29,7 @@ From the checkout, build the default English voice. The build downloads public, 
 docker buildx build --platform linux/arm64 --load -t rk-speech/piper:amy .
 ```
 
-On the RK3576, run the image. The paths below are for the Seeed reComputer RK3576 devkit.
-
-```sh
-sudo docker run -d --name rk-tts --restart unless-stopped --privileged \
-  --device /dev/dri/card2 --device /dev/dri/renderD130:/dev/dri/renderD129 \
-  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \
-  -p 8080:8080 rk-speech/piper:amy
-```
-
-Open `http://<board-ip>:8080` to generate a WAV. Check readiness with `curl -fsS http://localhost:8080/healthz` on the board. The service has no authentication. Use a trusted network or bind the published port to localhost with `-p 127.0.0.1:8080:8080`.
+Use `rk-speech/piper:amy` as the image in the run command above.
 
 ## Build another model
 
@@ -42,7 +48,7 @@ Use the [GitHub Actions instructions](docs/development.md#github-actions) to bui
 
 ## Troubleshooting
 
-- **Image pull denied or tag missing.** The commands here use locally built tags. Use a GHCR tag only if it appears in the [GitHub Packages list](https://github.com/Hanzo-Huang?tab=packages) and you have access to it.
+- **Image pull denied or tag missing.** Check the [GitHub Packages list](https://github.com/Hanzo-Huang?tab=packages) for the tag and its visibility. You can also build from source.
 - **Wrong architecture.** Keep `--platform linux/arm64` on a direct build. Use an ARM64 Linux Docker builder.
 - **NPU initialization fails.** Use `sudo docker logs rk-tts` and run the command below to find your board's device paths. Substitute the host paths in the two `--device` arguments. Keep `/dev/dri/renderD129` as the container-side render path.
 
