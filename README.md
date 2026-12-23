@@ -40,7 +40,7 @@ Piper also has 32 additional RK3576 voice bundles covering English, Spanish and 
 
 ## Run from GitHub Container Registry
 
-Choose the command for your Seeed reComputer devkit. Docker downloads the model and service together on the first run. The examples below use public images.
+Choose the command for your Seeed reComputer devkit. Docker downloads the model and service together on the first run. The examples below use public images. The final line of each run command is the image reference. Docker downloads it automatically. When copying an image from GitHub Packages, copy just the image reference and omit the `docker pull` prefix.
 
 ### RK3576 · Text to speech with Piper Amy
 
@@ -59,6 +59,24 @@ sudo docker run --detach \
 Open `http://<board-ip>:8080` to generate a WAV. Check readiness with `curl -fsS http://localhost:8080/healthz` on the board. The service has no authentication. Use a trusted network or bind the published port to localhost with `-p 127.0.0.1:8080:8080`.
 
 For Mandarin, replace the final tag with `rk3576-zh-cn` to use Huayan.
+
+### RK3576 · TTS with Kokoro Heart
+
+Use port 8081 when another service already uses port 8080.
+
+```sh
+sudo docker run --detach \
+  --name rk-kokoro \
+  --restart unless-stopped \
+  --privileged \
+  --device /dev/dri/card2 \
+  --device /dev/dri/renderD130:/dev/dri/renderD129 \
+  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \
+  -p 8081:8080 \
+  ghcr.io/hanzo-huang/rk-speech/kokoro-heart:rk3576
+```
+
+Open `http://<board-ip>:8081`. Choose an unused host port and a unique container name when running more than one model.
 
 ### RK3576 · Speech recognition with Whisper Base
 
@@ -124,6 +142,7 @@ Use the [GitHub Actions instructions](docs/development.md#github-actions) to bui
 
 ## Troubleshooting
 
+- **Docker starts `docker:latest`.** Remove the `docker pull` words from the end of the run command. The image must immediately follow the Docker options. Inspect and remove only the mistaken container before retrying.
 - **Image pull denied or tag missing.** Check the [GitHub Packages list](https://github.com/Hanzo-Huang?tab=packages) for the tag and its visibility. You can also build from source.
 - **Wrong architecture.** Keep `--platform linux/arm64` on a direct build. Use an ARM64 Linux Docker builder.
 - **NPU initialization fails.** Use `sudo docker logs rk-tts` and run the command below to find your board's device paths. Substitute the host paths in the two `--device` arguments. Keep `/dev/dri/renderD129` as the container-side render path.
