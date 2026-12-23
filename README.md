@@ -6,16 +6,16 @@ Run offline TTS and STT on Rockchip RK3576 and RK3588. Each Linux ARM64 Docker i
 
 ## Supported models and languages
 
-TTS means text to speech. STT means speech to text. The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Ready** variants passed board tests and await image publication. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
+TTS means text to speech. STT means speech to text. The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
 
 | Model or variant | Task | Tested languages | RK3576 | RK3588 |
 | --- | --- | --- | --- | --- |
 | Piper · Amy medium | TTS | English (US) | Published | Published |
 | Piper · Huayan medium | TTS | Mandarin Chinese | Published | Published |
-| Kokoro · Heart | TTS | English (US) | Published | Ready |
-| Matcha · LJSpeech | TTS | English (US) | Published | Ready |
-| Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | Ready |
-| Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | Ready |
+| Kokoro · Heart | TTS | English (US) | Published | Published |
+| Matcha · LJSpeech | TTS | English (US) | Published | Published |
+| Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | Published |
+| Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | Published |
 | Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only | Build only |
 | Kokoro · Heart Fast | TTS | English (US) | Build only · experimental | Build only · experimental |
 | MMS-TTS | TTS | English, Spanish, French, Min Nan (romanized) | Build only¹ | Build only¹ |
@@ -29,10 +29,10 @@ Use the image suffix below after `ghcr.io/hanzo-huang/rk-speech/` in the matchin
 | --- | --- | --- |
 | Piper Amy | `piper:rk3576-en-us` | `piper:rk3588-en-us` |
 | Piper Huayan | `piper:rk3576-zh-cn` | `piper:rk3588-zh-cn` |
-| Kokoro Heart | `kokoro-heart:rk3576` | Pending publication |
-| Matcha LJSpeech | `matcha-ljspeech:rk3576` | Pending publication |
-| Whisper Base | `whisper-base:rk3576` | Pending publication |
-| Zipformer Bilingual | `zipformer-bilingual:rk3576` | Pending publication |
+| Kokoro Heart | `kokoro-heart:rk3576` | `kokoro-heart:rk3588` |
+| Matcha LJSpeech | `matcha-ljspeech:rk3576` | `matcha-ljspeech:rk3588` |
+| Whisper Base | `whisper-base:rk3576` | `whisper-base:rk3588` |
+| Zipformer Bilingual | `zipformer-bilingual:rk3576` | `zipformer-bilingual:rk3588` |
 
 Piper also has 32 additional RK3576 voice bundles covering English, Spanish and French. They passed offline speech smoke tests and require explicit model selection for builds. Some have publication disabled pending license review. See [all variants, model sources and validation](docs/models.md) for coverage and terms. The languages above describe this project's tested coverage.
 
@@ -122,6 +122,12 @@ docker buildx build --platform linux/arm64 --load -t rk-speech/piper:amy .
 ```
 
 For RK3588, add `--build-arg ROCKCHIP_SOC=rk3588` before the final dot. Use `rk-speech/piper:amy` as the image in the matching board command above.
+
+Build-only variants can be selected explicitly. For example, build MMS French for RK3588 with the command below.
+
+```sh
+PYTHONPATH=src python3 -m rk_speech.build image mms-tts/fra --soc rk3588
+```
 
 ## Build another model
 

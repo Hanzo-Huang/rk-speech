@@ -8,16 +8,16 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `piper:rk3588-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
-| `kokoro-heart:rk3588` | US English · Heart | ALBERT text encoder | Ready · public source |
+| `kokoro-heart:rk3588` | US English · Heart | ALBERT text encoder | Published · public source |
 | `kokoro-zh-xiaobei:rk3588` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
 | `kokoro-convonly-heart-fast:rk3588` | US English · Heart | Final waveform convolutions | Build only · experimental |
-| `matcha-ljspeech:rk3588` | US English · LJSpeech | HiFi-GAN vocoder | Ready · public source |
+| `matcha-ljspeech:rk3588` | US English · LJSpeech | HiFi-GAN vocoder | Published · public source |
 | `mms-tts-eng:rk3588` | English | Encoder and decoder | Build only · noncommercial |
 | `mms-tts-spa:rk3588` | Spanish | Decoder | Build only · experimental |
 | `mms-tts-fra:rk3588` | French | Decoder | Build only · experimental |
 | `mms-tts-nan:rk3588` | Min Nan, romanized | Decoder | Build only · experimental |
-| `whisper-base:rk3588` | English or Mandarin · up to 20 s | Encoder and decoder | Ready · public source |
-| `zipformer-bilingual:rk3588` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Ready · public source |
+| `whisper-base:rk3588` | English or Mandarin · up to 20 s | Encoder and decoder | Published · public source |
+| `zipformer-bilingual:rk3588` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Published · public source |
 | `sensevoice-small:rk3588` | English or Mandarin · up to 20 s | Encoder | Build only · public source |
 | `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |
 | `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |

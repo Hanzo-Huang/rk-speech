@@ -41,3 +41,16 @@ are not exposed as RK3588 variants. The remaining exported voice files are
 `zf_xiaoni`, `zf_xiaoxiao`, `zf_xiaoyi`, `zm_yunjian`, `zm_yunxi`,
 `zm_yunxia` and `zm_yunyang`. These smoke checks do not establish
 native speaker listening quality or benchmark performance.
+
+## Published RK3588 image
+
+[Release workflow](https://github.com/Hanzo-Huang/rk-speech/actions/runs/51270077590)
+published `kokoro-heart:rk3588`. An anonymous ARM64 pull and
+`rk_speech.verify --soc rk3588` passed. The shipped image passed startup,
+web, health, model, voice and speech API checks on the RK3588 through a
+loopback port and with networking disabled. No app or model directories
+were mounted. An English sentence generated 5.750 seconds of non-silent
+mono PCM at 24000 Hz. Inputs of 321 characters and speeds outside 0.5 to 2.0
+returned HTTP 422. No performance or listening benchmark was performed.
+
+Manifest SHA-256 is `ddbab34d6dc5390c82a92e7ab144250910d7bb4f1b4407803d54217294650018`.
