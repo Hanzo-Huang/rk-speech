@@ -23,8 +23,10 @@ The board uses card1 and renderD129. Docker requires systempaths=unconfined with
 | rk3588-en-us | af623d674219ab6edb7b3f6bc674a3827b06ff51c8d1026b64cfab3d54105625 |
 | rk3588-zh-cn | df709dc4f03cc76805aeba3fd431097e75f34a390b9a0a9678017f3a7b188a57 |
 
-Anonymous downloads succeeded on Seeed-Dev. Direct board downloads encountered CDN EOF errors, so the exact published images were transferred as Docker archives for inference testing. This validates the published packages and hardware inference. After loading the archives, anonymous Docker pulls of both tags succeeded and confirmed the published manifest digests with cached layers. A complete fresh download from the RK3588 network was not demonstrated.
+Initial direct downloads encountered CDN EOF errors. A later complete fresh anonymous download succeeded directly on the RK3588 into an isolated directory, without a proxy or Docker layer cache. Every config and layer blob passed its manifest SHA-256 and size checks for both tags. Shared layers were downloaded once and verified against both manifests. Earlier archive transfer was used for the first shipped-image inference checks.
 
 Fresh anonymous pulls of the RK3576 Amy and Huayan images also passed offline startup, web and speech checks.
 
 Final shipped-image checks generated a full 96-character English sentence with 155136 frames and a 21-character Mandarin sentence with 90624 frames, both at 22050 Hz with nonzero RMS. Both passed package verification and returned HTTP 200 for health, web, models and voices. Temporary test containers were removed.
+
+The fresh OCI downloads were imported and run by exact manifest digest with networking disabled. Both passed health, browser root, models, voices and speech API checks. English and Mandarin generated 1.602 and 2.647 seconds of mono 22050 Hz WAV audio. RKNN logs confirmed RK3588 and runtime 2.3.2. Temporary test containers were removed.
