@@ -12,12 +12,13 @@ FROM configuration AS models
 ARG RKNN_VERSION
 ARG PIPER_VOICE=en_US-amy-medium
 ARG MODEL_ID
+ARG ROCKCHIP_SOC=rk3576
 RUN --mount=type=secret,id=hf_token \
     model="$MODEL_ID"; \
     if [ -z "$model" ] && [ "$SPEECH_ENGINE" = piper ]; then model="$PIPER_VOICE"; fi; \
     if [ -z "$model" ]; then echo "Set MODEL_ID for $SPEECH_ENGINE." >&2; exit 2; fi; \
     python -m rk_speech.build fetch --output /models \
-    --engine "$SPEECH_ENGINE" --model "$model" --rknn-version "$RKNN_VERSION"
+    --engine "$SPEECH_ENGINE" --model "$model" --rknn-version "$RKNN_VERSION" --soc "$ROCKCHIP_SOC"
 
 FROM python:3.11-slim-bookworm AS runtime
 ARG TARGETARCH

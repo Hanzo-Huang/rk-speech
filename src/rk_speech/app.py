@@ -1,4 +1,4 @@
-"""Local speech UI and REST API for RK3576."""
+"""Local speech UI and REST API for Rockchip NPUs."""
 import asyncio
 import logging
 import os
@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="RK Speech", summary="Local speech inference for Rockchip RK3576",
+    title="RK Speech", summary="Local speech inference on Rockchip NPUs",
     version="0.1.0", lifespan=lifespan, docs_url=None, redoc_url=None,
 )
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
@@ -65,7 +65,7 @@ def index():
 
 @app.get("/healthz")
 def health():
-    return {"status": "ok", "platform": "rk3576"}
+    return {"status": "ok", "platform": app.state.entry.get("platform", "rk3576")}
 
 
 @app.get("/v1/models")

@@ -6,6 +6,11 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      soc:
+        description: Rockchip SoC to build
+        type: choice
+        options: [rk3576, rk3588]
+        default: rk3576
       voice:
         description: Model ID or engine/model-id (empty selects all eligible models)
         type: string
@@ -32,18 +37,24 @@ jobs:
         id: matrix
         env:
           VOICE: ${{ inputs.voice }}
+          SOC: ${{ inputs.soc }}
           INCLUDE_PRIVATE: ${{ inputs.include_private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
           PUBLISH: ${{ inputs.publish }}
         run: |
           args=(--model "$VOICE")
           if [[ "$INCLUDE_PRIVATE" == true ]]; then args+=(--include-private); fi
           if [[ "$PUBLISH" == true ]]; then args+=(--publish); fi
-          groups=$(PYTHONPATH=src python3 -m rk_speech.build matrix "${args[@]}")
+          targets=(rk3576 rk3588)
+          if [[ -n "$SOC" ]]; then targets=("$SOC"); fi
+          for target in "${targets[@]}"; do
+            PYTHONPATH=src python3 -m rk_speech.build matrix --soc "$target" "${args[@]}" >> "$RUNNER_TEMP/groups.json"
+          done
+          groups=$(jq -cs add "$RUNNER_TEMP/groups.json")
           printf 'groups=%s\n' "$groups" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
-    name: Build ${{ matrix.group.engine }} (RKNN ${{ matrix.group.rknn_version }})
+    name: Build ${{ matrix.group.engine }} for ${{ matrix.group.soc }} (RKNN ${{ matrix.group.rknn_version }})
     runs-on: ubuntu-24.04-arm
     permissions:
       contents: read
@@ -51,6 +62,7 @@ jobs:
     env:
       PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish && matrix.group.publishable && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
       SPEECH_ENGINE: ${{ matrix.group.engine }}
+      SOC: ${{ matrix.group.soc }}
       RKNN_VERSION: ${{ matrix.group.rknn_version }}
       VOICES: ${{ toJSON(matrix.group.voices) }}
       DOCKER_BUILD_RECORD_UPLOAD: ${{ !matrix.group.private }}
@@ -88,7 +100,7 @@ jobs:
           while IFS=$'\t' read -r voice package tag; do
             image="ghcr.io/${GITHUB_REPOSITORY,,}/$package:$tag"
             PYTHONPATH=src python3 -m rk_speech.build image "$SPEECH_ENGINE/$voice" \
-              --builder "$BUILDER" --tag "$image" --fresh-model --source-url "$SOURCE_URL"
+              --soc "$SOC" --builder "$BUILDER" --tag "$image" --fresh-model --source-url "$SOURCE_URL"
 
             # The final filesystem layer contains the model. All preceding layers must match.
             layers=$(docker image inspect "$image" | jq -ce '.[0].RootFS.Layers[:-1] | select(length > 0)')
@@ -124,8 +136,15 @@ jobs:
               printf '### %s\n\n' "$reference"
               echo '```sh'
               echo 'sudo docker run -d --restart unless-stopped --privileged \'
-              echo '  --device /dev/dri/card2 --device /dev/dri/renderD130:/dev/dri/renderD129 \'
-              echo '  -v /proc/device-tree/compatible:/proc/device-tree/compatible:ro \'
+              if [[ "$SOC" == "rk3576" ]]; then
+                echo '  --device /dev/dri/card2 \'
+                echo '  --device /dev/dri/renderD130:/dev/dri/renderD129 \'
+              else
+                echo '  --security-opt systempaths=unconfined \'
+                echo '  --device /dev/dri/card1 \'
+                echo '  --device /dev/dri/renderD129 \'
+              fi
+              echo '  -v /sys/firmware/devicetree/base/compatible:/proc/device-tree/compatible:ro \'
               printf '  -p 8080:8080 %s\n' "$reference"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"

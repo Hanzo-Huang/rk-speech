@@ -4,21 +4,21 @@ from collections import defaultdict
 from .config import variants
 
 
-def matrix(model: str, include_private: bool, publish: bool):
+def matrix(model: str, include_private: bool, publish: bool, platform: str = "rk3576"):
     groups = defaultdict(list)
     refs = set()
     selected = []
-    for entry, voice_tags in variants():
+    for entry, voice_tags in variants(platform):
         engine = entry["engine"]
         version = entry["rknn_version"]
         identity = entry["id"]
         private = entry["private"]
         slug = identity.lower().replace("_", "-")
-        package, tag, alias = f"{engine}-{slug}", "rk3576", ""
+        package, tag, alias = f"{engine}-{slug}", platform, ""
         if voice_tags:
-            package, tag = engine, f"rk3576-{slug}"
+            package, tag = engine, f"{platform}-{slug}"
             if entry.get("default_for_locale"):
-                alias = "rk3576-" + entry["language"].lower().replace("_", "-")
+                alias = platform + "-" + entry["language"].lower().replace("_", "-")
         for value in filter(None, (tag, alias)):
             ref = f"{package}:{value}"
             if ref in refs:
@@ -42,11 +42,12 @@ def matrix(model: str, include_private: bool, publish: bool):
     if model and len(selected) > 1:
         raise ValueError(f"Ambiguous model ID {model!r}. Select one of: {', '.join(selected)}")
     if not selected:
-        raise ValueError(f"Unknown model ID: {model}" if model else "No eligible models to build")
+        raise ValueError(f"Model {model!r} is unavailable for {platform}" if model
+                         else f"No eligible models to build for {platform}")
     if not groups:
         raise ValueError("No selected model is eligible for publication")
     return [
-        {"engine": engine, "rknn_version": version, "private": private,
+        {"soc": platform, "engine": engine, "rknn_version": version, "private": private,
          "publishable": publishable, "voices": voices}
         for (engine, version, private, publishable), voices in sorted(groups.items())
     ]

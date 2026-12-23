@@ -22,13 +22,15 @@ PYTHONPATH=src python3 -m rk_speech.build image piper/en_US-amy-medium
 
 ## Follow a build
 
+The build defaults to RK3576. The `--soc` option selects a different Rockchip target for the `list` and `image` commands. A variant can declare `[targets.rk3588]` with its SoC-specific bundle settings. For a bundle with individual files, `[targets.rk3588.artifacts]` replaces the complete artifact map. Add the target after its graphs pass inference on that SoC.
+
 1. `build/config.py` resolves the family and variant TOML. `build/image.py` translates the chosen model into Docker arguments for local builds and CI.
 2. In Docker, `build/runtime.py` stages the app and backend. `build/artifacts.py` fetches the pinned model files, verifies their SHA-256 checksums, and writes the packaged model metadata.
 3. The final image copies in the runtime and model files. The image command runs `rk_speech.verify` with networking disabled to check the package without an NPU. Run the image on the board for inference validation.
 
 ## GitHub Actions
 
-Pushes to `main` and pull requests build the default public variants. To build one model, open **Actions → Build RK Speech images → Run workflow** and enter its selector, such as `mms-tts/fra`. Leaving the selector blank builds a batch. The current model repositories support anonymous downloads.
+Pushes to `main` and pull requests build the default public variants for both RK3576 and RK3588. To build one model, open **Actions → Build RK Speech images → Run workflow**, select the SoC, and enter a selector such as `mms-tts/fra`. Leaving the selector blank builds a batch for the selected SoC. The current model repositories support anonymous downloads.
 
 Enable **Publish** on the default branch to push release-eligible images to GHCR. The job summary prints the resulting image tags. Package visibility is managed in GitHub Packages. Check that the intended audience can pull the image and run it on the board before announcing a release.
 

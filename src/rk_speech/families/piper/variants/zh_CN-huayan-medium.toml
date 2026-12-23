@@ -9,3 +9,12 @@ default_for_locale = true
 "decoder_rk3576.rknn" = "4efd57abbc17383bcadb0e30462379825fa6ecce3eb831ff8187e375ac441993"
 "config.json" = "3328c9b038213cfed934dc4f9e56b9c6e7ed5ef00c4f40ad1fdcc83342b54925"
 MODEL_CARD = "25d7d8f7a03e9382e629c5c4f074176e7ca84e08be12a873022e91fcac98c2c7"
+
+[targets.rk3588]
+revision = "3f7ad8508994cdc6d1c01c762ba82cf02d331833"
+
+[targets.rk3588.artifacts]
+"encoder.onnx" = "17bbe00fccde94eff4ca2c0f0937534dab5d7c73a4b9c44a7bb3871fe9b573de"
+"config.json" = "3328c9b038213cfed934dc4f9e56b9c6e7ed5ef00c4f40ad1fdcc83342b54925"
+"MODEL_CARD" = "25d7d8f7a03e9382e629c5c4f074176e7ca84e08be12a873022e91fcac98c2c7"
+"decoder_rk3588.rknn" = "d73fa46ff72dbe9ef6e3d5f9bcacfb18351492d4528105a5e544205539ebf4b6"

@@ -4,6 +4,8 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 
 | Image suffix | Language or voice | NPU stage | Release setting |
 | --- | --- | --- | --- |
+| `piper:rk3588-en-us` | US English · Amy | Decoder | Public source |
+| `piper:rk3588-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |

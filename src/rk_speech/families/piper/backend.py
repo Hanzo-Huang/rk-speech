@@ -1,4 +1,4 @@
-"""Piper encoder on the CPU and its fixed-window decoder on the RK3576 NPU."""
+"""Piper encoder on the CPU and fixed-window decoder on the Rockchip NPU."""
 import io
 import json
 import wave
@@ -27,6 +27,9 @@ class RknnPiperVoice(PiperVoice):
 
     @classmethod
     def open(cls, directory: Path):
+        decoders = list(directory.glob("decoder_rk*.rknn"))
+        if len(decoders) != 1:
+            raise ValueError(f"Expected one Piper RKNN decoder in {directory}, found {len(decoders)}")
         config = PiperConfig.from_dict(json.loads((directory / "config.json").read_text()))
         options = onnxruntime.SessionOptions()
         options.intra_op_num_threads = 2
@@ -36,7 +39,7 @@ class RknnPiperVoice(PiperVoice):
 
         decoder = RKNNLite()
         try:
-            if (code := decoder.load_rknn(str(directory / "decoder_rk3576.rknn"))) != 0:
+            if (code := decoder.load_rknn(str(decoders[0]))) != 0:
                 raise RuntimeError(f"Cannot load RKNN model {directory.name} (error {code})")
             if (code := decoder.init_runtime(core_mask=RKNNLite.NPU_CORE_AUTO)) != 0:
                 raise RuntimeError(f"Cannot initialize RKNN for {directory.name} (error {code})")

@@ -7,3 +7,9 @@ Amy and Huayan passed earlier board tests. The other 32 bundles passed an offlin
 The test generated mono PCM16 WAVs from a native-language sentence for each bundle and checked duration and signal level. All nine multispeaker bundles also passed with speaker ID 1. Other speaker IDs are available from the upstream configuration and have not been individually tested. The smoke test did not include a full listening evaluation or a repeated performance benchmark.
 
 The 32 additional variants use `manual_only = true`. Select an ID from `PYTHONPATH=src python3 -m rk_speech.build list` for a local build or an explicit GitHub Actions build. Cori, Kristin, LJ Speech and MLS have clear public-domain or CC BY source notices and were trained from scratch. Other additional variants use `publish = false` pending review of their terms. Retain the model cards and attribution when releasing an image. The Jenny voice requires attribution as described in its [license](https://huggingface.co/HanzoHuang/Piper-RKNN2/blob/main/en/en_GB/jenny_dioco/medium/LICENSE).
+
+## RK3588
+
+Amy medium and Huayan medium passed offline package verification, startup, health, browser, models, voices and speech API checks on the reComputer RK3588 devkit with RKNN 2.3.2. Native-language prompts generated non-silent 22050 Hz mono PCM16 WAVs of 2.670 and 2.902 seconds. Both accepted the 2000-character boundary and rejected 2001 characters with HTTP 422. The CPU encoder uses two threads and the NPU runs the decoder. No repeated performance benchmark or full listening evaluation was performed. Other variants and families remain untested on RK3588.
+
+The board uses card1 and renderD129. Docker requires systempaths=unconfined with the privileged run command and a read-only device-tree compatible mount.

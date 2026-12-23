@@ -6,14 +6,17 @@ from .config import select_variant
 
 
 def build_image(selector: str, tag: str | None, builder: str | None,
-                fresh_model: bool, source_url: str | None) -> None:
-    model = select_variant(selector)
+                fresh_model: bool, source_url: str | None, platform: str = "rk3576") -> None:
+    model = select_variant(selector, platform)
     engine, identity = model["engine"], model["id"]
-    tag = tag or f"rk-speech/{engine}:{identity.lower().replace('_', '-')}"
+    slug = identity.lower().replace("_", "-")
+    default_tag = slug if platform == "rk3576" else f"{platform}-{slug}"
+    tag = tag or f"rk-speech/{engine}:{default_tag}"
 
     command = ["docker", "buildx", "build", "--platform", "linux/arm64", "--load", "--tag", tag]
     for name, value in (
         ("SPEECH_ENGINE", engine), ("MODEL_ID", identity), ("RKNN_VERSION", model["rknn_version"]),
+        ("ROCKCHIP_SOC", platform),
     ):
         command += ["--build-arg", f"{name}={value}"]
     if model["private"]:
@@ -32,6 +35,6 @@ def build_image(selector: str, tag: str | None, builder: str | None,
     subprocess.run([
         "docker", "run", "--rm", "--platform", "linux/arm64", "--network", "none",
         "--entrypoint", "python", tag, "-m", "rk_speech.verify",
-        "--engine", engine, "--model", identity,
+        "--engine", engine, "--model", identity, "--soc", platform,
     ], check=True)
     print(f"Verified image {tag}", flush=True)

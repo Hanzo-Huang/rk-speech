@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 FAMILIES = Path(__file__).parents[1] / "families"
 DEFAULT_RKNN_VERSION = "2.3.2"
+PLATFORMS = ("rk3576", "rk3588")
 
 
 def read_toml(path: Path):
@@ -31,31 +32,42 @@ def engine_profile(engine: str):
     return matches[0]
 
 
-def variants():
+def variants(platform: str = "rk3576"):
     engines = set()
     for family, spec, profiles in families():
         if duplicates := engines.intersection(profiles):
             raise ValueError(f"Duplicate engine profiles in {family}: {', '.join(sorted(duplicates))}")
         engines.update(profiles)
         for path in sorted((family / "variants").glob("*.toml")):
-            yield variant(path, spec, profiles), spec.get("voice_tags", False)
+            config = read_toml(path)
+            targets = config.pop("targets", {})
+            if platform != "rk3576":
+                if platform not in targets:
+                    continue
+                target = targets[platform]
+                if not ("artifacts" in target or "bundle" in target):
+                    raise ValueError(f"{path} must specify artifacts or a bundle for {platform}")
+                config.pop("bundle", None)
+                config.pop("artifacts", None)
+                config.update(target)
+            yield variant(path, spec, profiles, config, platform), spec.get("voice_tags", False)
 
 
-def select_variant(selector: str) -> dict:
+def select_variant(selector: str, platform: str = "rk3576") -> dict:
     matches = [
-        entry for entry, _ in variants()
+        entry for entry, _ in variants(platform)
         if selector in (entry["id"], f'{entry["engine"]}/{entry["id"]}')
     ]
     if not matches:
-        raise ValueError(f"Unknown model {selector!r}. Run the list command for model IDs.")
+        raise ValueError(f"Model {selector!r} is unavailable for {platform}. Run list --soc {platform}.")
     if len(matches) > 1:
         choices = ", ".join(f'{entry["engine"]}/{entry["id"]}' for entry in matches)
         raise ValueError(f"Ambiguous model {selector!r}. Choose one of {choices}.")
     return matches[0]
 
 
-def variant(path: Path, spec: dict, profiles: dict):
-    entry = {**spec.get("defaults", {}), **read_toml(path)}
+def variant(path: Path, spec: dict, profiles: dict, config: dict, platform: str):
+    entry = {**spec.get("defaults", {}), **config}
     identity = path.stem
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", identity):
         raise ValueError(f"Invalid model ID: {path}")
@@ -91,6 +103,7 @@ def variant(path: Path, spec: dict, profiles: dict):
         **entry,
         "id": identity,
         "engine": engine,
+        "platform": platform,
         "private": entry.get("private", spec.get("private", False)),
         "rknn_version": entry.get("rknn_version", spec.get("rknn_version", DEFAULT_RKNN_VERSION)),
         "url": f'https://huggingface.co/{spec["model_repo"]}/resolve/{revision}/{quote(prefix)}',

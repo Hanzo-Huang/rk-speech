@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .artifacts import fetch
-from .config import variants
+from .config import PLATFORMS, variants
 from .image import build_image
 from .matrix import matrix
 from .runtime import runtime
@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
-    commands.add_parser("list", help="List engine and model IDs")
+    listing = commands.add_parser("list", help="List engine and model IDs")
     choose = commands.add_parser("matrix", help="Select CI build groups")
     choose.add_argument("--model", default="")
     choose.add_argument("--include-private", action="store_true")
@@ -39,17 +39,20 @@ def main():
     app.add_argument("--engine", required=True)
     app.add_argument("--output", type=Path, required=True)
 
+    for command in (listing, choose, image, model):
+        command.add_argument("--soc", choices=PLATFORMS, default="rk3576",
+                             help="Rockchip SoC for the bundled RKNN graphs")
     args = parser.parse_args()
     try:
         if args.command == "list":
-            for entry, _ in variants():
+            for entry, _ in variants(args.soc):
                 print(f'{entry["engine"]}/{entry["id"]}')
         elif args.command == "matrix":
-            print(json.dumps(matrix(args.model, args.include_private, args.publish), separators=(",", ":")))
+            print(json.dumps(matrix(args.model, args.include_private, args.publish, args.soc), separators=(",", ":")))
         elif args.command == "image":
-            build_image(args.selector, args.tag, args.builder, args.fresh_model, args.source_url)
+            build_image(args.selector, args.tag, args.builder, args.fresh_model, args.source_url, args.soc)
         elif args.command == "fetch":
-            fetch(args.engine, args.model, args.rknn_version, args.output)
+            fetch(args.engine, args.model, args.rknn_version, args.output, args.soc)
         elif args.command == "runtime":
             runtime(args.engine, args.output)
     except ValueError as error:

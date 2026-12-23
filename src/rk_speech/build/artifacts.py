@@ -74,8 +74,8 @@ def fetch_bundle(entry: dict, directory: Path, token: str):
     entry["files"] = sorted(bundled_files.union(bundle.get("generated_files", [])))
 
 
-def fetch(engine: str, model: str, version: str, output: Path):
-    entry = select_variant(f"{engine}/{model}")
+def fetch(engine: str, model: str, version: str, output: Path, platform: str = "rk3576"):
+    entry = select_variant(f"{engine}/{model}", platform)
     if entry["rknn_version"] != version:
         raise ValueError(f"{model} requires RKNN {entry['rknn_version']}")
     token = ""
@@ -99,7 +99,7 @@ def fetch(engine: str, model: str, version: str, output: Path):
         subprocess.run([sys.executable, "-m", f"rk_speech.families.{family.name}.{prepare}",
                         str(directory)], check=True)
     fields = (
-        "id", "engine", "task", "model", "name", "url", "language", "language_name",
+        "id", "engine", "platform", "task", "model", "name", "url", "language", "language_name",
         "languages", "language_selection", "max_input_length", "max_seconds", "processor", "files",
     )
     metadata = {key: entry[key] for key in fields if key in entry}
