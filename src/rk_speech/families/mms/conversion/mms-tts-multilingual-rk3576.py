@@ -43,6 +43,7 @@ def main() -> None:
     parser.add_argument("toolkit_python", type=Path, help="Python with RKNN Toolkit2 2.3.2")
     parser.add_argument("model_zoo", type=Path, help="Pinned rknn_model_zoo checkout")
     parser.add_argument("--max-length", type=int, default=200)
+    parser.add_argument("--soc", choices=("rk3576", "rk3588"), default="rk3576")
     parser.add_argument("--source-revision", required=True, help="Pinned source repository revision")
     parser.add_argument("--export-only", action="store_true", help="Export and validate ONNX contracts without compiling RKNN")
     parser.add_argument(
@@ -58,8 +59,9 @@ def main() -> None:
     source = args.source.expanduser().resolve()
     destination = args.destination.expanduser().resolve()
     zoo = args.model_zoo.expanduser().resolve()
-    export_python = args.export_python.expanduser().resolve()
-    toolkit_python = args.toolkit_python.expanduser().resolve()
+    # Preserve virtual environment symlinks; resolving them selects the base Python.
+    export_python = args.export_python.expanduser().absolute()
+    toolkit_python = args.toolkit_python.expanduser().absolute()
     if not source.is_dir() or not all((source / f).is_file() for f in ("config.json", "vocab.json", "model.safetensors")):
         raise SystemExit("Source must be a complete local MMS VITS snapshot with config.json, vocab.json, and model.safetensors")
     if args.max_length != 200:
@@ -249,10 +251,10 @@ def main() -> None:
                     raise SystemExit(f"Cannot find reusable decoder: {decoder_source}")
                 shutil.copy2(decoder_source, output)
             else:
-                run([toolkit_python, local_converter, onnx_path, "rk3576", "fp", output])
+                run([toolkit_python, local_converter, onnx_path, args.soc, "fp", output])
 
     readme = (
-        f"# MMS-TTS {args.language_name} for RK3576\n\n"
+        f"# MMS-TTS {args.language_name} for {args.soc.upper()}\n\n"
         f"Source: [facebook/mms-tts-{args.language}@{args.source_revision}](https://huggingface.co/facebook/mms-tts-{args.language}/tree/{args.source_revision})\n"
         "License: CC BY-NC 4.0 (non-commercial use only). Converted from the staged official Transformers checkpoint using the pinned "
         f"Rockchip model zoo exporter ({ZOO_REVISION}) and RKNN Toolkit2 {toolkit_version}; FP32, ONNX opset 17.\n"

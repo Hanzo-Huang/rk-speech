@@ -23,8 +23,10 @@ class SenseVoice:
         self.embedding = np.load(directory / "embedding.npy").astype(np.float32)
         self.tokenizer = spm.SentencePieceProcessor(model_file=str(
             directory / "chn_jpn_yue_eng_ko_spectok.bpe.model"))
-        self.encoder = open_graph(
-            directory / "sense-voice-encoder.rk3576.fp16-scaled.rknn")
+        encoders = list(directory.glob("sense-voice-encoder.*.fp16-scaled.rknn"))
+        if len(encoders) != 1:
+            raise ValueError("Expected exactly one SenseVoice encoder graph")
+        self.encoder = open_graph(encoders[0])
 
     def close(self):
         self.encoder.release()

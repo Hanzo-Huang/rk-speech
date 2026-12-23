@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Convert a fixed-shape (1,344,560) SenseVoice encoder ONNX graph to RK3576."""
+"""Convert a fixed-shape (1,344,560) SenseVoice encoder ONNX graph."""
 import argparse
 import hashlib
+from importlib.metadata import version
 from pathlib import Path
 
 from rknn.api import RKNN
@@ -24,7 +25,10 @@ def main():
     parser.add_argument("encoder_onnx", type=Path,
                         help="Fixed-shape encoder ONNX, including folded speech_lengths")
     parser.add_argument("output_rknn", type=Path)
+    parser.add_argument("--soc", choices=("rk3576", "rk3588"), default="rk3576")
     args = parser.parse_args()
+    if version("rknn-toolkit2") != "2.3.2":
+        parser.error("Use RKNN Toolkit2 2.3.2")
     if not args.encoder_onnx.is_file():
         parser.error(f"ONNX input does not exist: {args.encoder_onnx}")
     if sha256(args.encoder_onnx) != SOURCE_SHA256:
@@ -37,7 +41,7 @@ def main():
             onnx.helper.strip_doc_string = lambda proto: proto
         # Toolkit 2.3.x names its float16 weight/activation mode ``w16a16i``.
         # Older scripts used ``fp16``, which was rejected by Toolkit 2.3.2.
-        if rknn.config(target_platform="rk3576", quantized_dtype="w16a16i") != 0:
+        if rknn.config(target_platform=args.soc, quantized_dtype="w16a16i") != 0:
             raise RuntimeError("RKNN config failed")
         if rknn.load_onnx(model=str(args.encoder_onnx)) != 0:
             raise RuntimeError("RKNN ONNX import failed")

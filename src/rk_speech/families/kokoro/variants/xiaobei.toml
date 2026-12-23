@@ -15,3 +15,17 @@ processor = "CPU + NPU"
 "voices/zf_xiaobei.bin" = "5dde6e1c9c4f12c8b327bc29c0cee361a23b52b952c04636858ba637ec66e640"
 LICENSE = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 "README.md" = "06e9dfe6c512e6823b68a7b39643b4ddb89194818dfa21cad1dcea12291a556b"
+
+[targets.rk3588]
+path = "rk3588/zh-cn/xiaobei/v1.0"
+revision = "b90c356334a1c223be79ef419b86bff92dd168b8"
+processor = "CPU + NPU"
+
+[targets.rk3588.artifacts]
+"LICENSE" = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+"README.md" = "0cccb71876d52da2f0127c2caa2b194835e8446c93b33cbde417deef7d89c46f"
+"kokoro-bert-512.rknn" = "a5890c6a92815e136b6b65db9cf0cf55c43b709b24804779c0d6058b78943c52"
+"kokoro-cpu.onnx" = "dddda0a5a998c28663089d56131b1e6e02f6defaf3502da65a1caa4dd456570c"
+"kokoro.json" = "4a22bdbb1f5641a14f476e4f666e32d39c524a99ab331b68bce7fbba65f586f5"
+"tokenizer.json" = "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"
+"voices/zf_xiaobei.bin" = "5dde6e1c9c4f12c8b327bc29c0cee361a23b52b952c04636858ba637ec66e640"

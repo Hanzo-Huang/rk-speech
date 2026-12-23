@@ -33,8 +33,11 @@ def phonemize(text: str) -> str:
 
 
 def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def set_shape(value, dimensions: list[int | str | None]) -> None:
@@ -199,6 +202,7 @@ def main() -> None:
     parser.add_argument("source", type=Path)
     parser.add_argument("assets", type=Path, help="Contains tokenizer.json for phoneme IDs")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--soc", choices=("rk3576", "rk3588"), default="rk3576")
     args = parser.parse_args()
     if sha256(args.source) != SOURCE_SHA256:
         raise ValueError(f"Unexpected source ONNX SHA-256: {sha256(args.source)}")
@@ -243,7 +247,10 @@ def main() -> None:
             helper.strip_doc_string = lambda proto: proto
         converter = RKNN(verbose=False)
         try:
-            if converter.config(target_platform="rk3576", quantized_dtype="w16a16i") != 0:
+            config = {"target_platform": args.soc}
+            if args.soc == "rk3576":
+                config["quantized_dtype"] = "w16a16i"
+            if converter.config(**config) != 0:
                 raise RuntimeError("RKNN config failed")
             if converter.load_onnx(
                 model=str(npu_path),

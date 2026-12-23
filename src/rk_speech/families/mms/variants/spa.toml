@@ -13,3 +13,16 @@ processor = "CPU + NPU"
 "README.md" = "2dc7cfeeee05ec074229aeda4add1c4cdbc2065aab7f1ddae051e221315b7f20"
 "runtime.json" = "62417dba5d3a14a78ff81fa0b9a5b725ab6c413ab51206c189f47544028cdf34"
 "vocab.json" = "8054192bfa6dd0fea97def00ced0826ad5043c727785c5546e93efcbd9b70579"
+
+[targets.rk3588]
+path = "rk3588/spa/hybrid-v1"
+revision = "a0f29242bb224239cf94441c480134c329aa2ad4"
+processor = "CPU + NPU"
+
+[targets.rk3588.artifacts]
+"README.md" = "c5e0b661c1d1ffa15919aababa019a27feb95d775c29f524f318472165812af1"
+"config.json" = "97449dd4dfd6013796475b4aee479356779ac95df59b1dcc8dec1d720ef21275"
+"decoder.rknn" = "a5656ea595ba8adea748e186773d1818543eb319cc12df357960beaeb4798a1c"
+"encoder.onnx" = "f82202720c05373c4c373ba690b89c551d190786a7361046639ae52da4954edc"
+"runtime.json" = "e5d5cfcedbcc529aa02ea700f88c6957cf95fe95fe354cb4133e874bd5083b86"
+"vocab.json" = "8054192bfa6dd0fea97def00ced0826ad5043c727785c5546e93efcbd9b70579"

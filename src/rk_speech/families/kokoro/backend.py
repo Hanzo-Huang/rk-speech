@@ -1,4 +1,4 @@
-"""Kokoro Heart synthesis with a fixed-window BERT encoder on RK3576 NPU."""
+"""Kokoro synthesis with a fixed-window BERT encoder on the Rockchip NPU."""
 import json
 import subprocess
 from pathlib import Path
@@ -15,7 +15,7 @@ ATTENTION_BIAS = "kokoro_attention_bias"
 
 
 class KokoroVoice:
-    """Kokoro Heart with masked fixed-window BERT inference on the RK3576 NPU."""
+    """Kokoro with masked fixed-window BERT inference on the Rockchip NPU."""
 
     sample_rate = 24000
     max_tokens = 510

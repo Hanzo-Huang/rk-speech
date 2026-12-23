@@ -1,27 +1,25 @@
 # RK Speech
 
-Run offline text-to-speech on Rockchip RK3576 and RK3588, or speech recognition on RK3576. Each Linux ARM64 Docker image bundles one model, a browser interface, and a REST API.
+Run offline TTS and STT on Rockchip RK3576 and RK3588. Each Linux ARM64 Docker image bundles one model, a browser interface, and a REST API.
 
 [Model coverage](docs/models.md) · [API examples](docs/api.md) · [Editing and releasing](docs/development.md)
 
 ## Supported models and languages
 
-TTS means text to speech. STT means speech to text. The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
+TTS means text to speech. STT means speech to text. The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Ready** variants passed board tests and await image publication. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
 
 | Model or variant | Task | Tested languages | RK3576 | RK3588 |
 | --- | --- | --- | --- | --- |
 | Piper · Amy medium | TTS | English (US) | Published | Published |
 | Piper · Huayan medium | TTS | Mandarin Chinese | Published | Published |
-| Kokoro · Heart | TTS | English (US) | Published | — |
-| Matcha · LJSpeech | TTS | English (US) | Published | — |
-| Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | — |
-| Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | — |
-| Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only | — |
-| Kokoro · Heart Fast | TTS | English (US) | Build only · experimental | — |
-| MMS-TTS | TTS | English, Spanish, French, Min Nan (romanized) | Build only¹ | — |
-| SenseVoice · Small | STT | English, Mandarin Chinese · up to 20 s | Build only | — |
-
-RK3588 currently has tested images for Piper Amy and Huayan only. Kokoro, Matcha, MMS-TTS, Whisper, Zipformer and SenseVoice currently have RK3576 graphs. Each needs RK3588 conversion and inference validation before an RK3588 image can be published.
+| Kokoro · Heart | TTS | English (US) | Published | Ready |
+| Matcha · LJSpeech | TTS | English (US) | Published | Ready |
+| Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | Ready |
+| Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | Ready |
+| Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only | Build only |
+| Kokoro · Heart Fast | TTS | English (US) | Build only · experimental | Build only · experimental |
+| MMS-TTS | TTS | English, Spanish, French, Min Nan (romanized) | Build only¹ | Build only¹ |
+| SenseVoice · Small | STT | English, Mandarin Chinese · up to 20 s | Build only | Build only |
 
 ¹ MMS Spanish, French and Min Nan are experimental. Their native-speaker listening quality remains unverified.
 
@@ -31,10 +29,10 @@ Use the image suffix below after `ghcr.io/hanzo-huang/rk-speech/` in the matchin
 | --- | --- | --- |
 | Piper Amy | `piper:rk3576-en-us` | `piper:rk3588-en-us` |
 | Piper Huayan | `piper:rk3576-zh-cn` | `piper:rk3588-zh-cn` |
-| Kokoro Heart | `kokoro-heart:rk3576` | — |
-| Matcha LJSpeech | `matcha-ljspeech:rk3576` | — |
-| Whisper Base | `whisper-base:rk3576` | — |
-| Zipformer Bilingual | `zipformer-bilingual:rk3576` | — |
+| Kokoro Heart | `kokoro-heart:rk3576` | Pending publication |
+| Matcha LJSpeech | `matcha-ljspeech:rk3576` | Pending publication |
+| Whisper Base | `whisper-base:rk3576` | Pending publication |
+| Zipformer Bilingual | `zipformer-bilingual:rk3576` | Pending publication |
 
 Piper also has 32 additional RK3576 voice bundles covering English, Spanish and French. They passed offline speech smoke tests and require explicit model selection for builds. Some have publication disabled pending license review. See [all variants, model sources and validation](docs/models.md) for coverage and terms. The languages above describe this project's tested coverage.
 
@@ -109,7 +107,7 @@ sudo docker run --detach \
   ghcr.io/hanzo-huang/rk-speech/piper:rk3588-en-us
 ```
 
-Open `http://<board-ip>:8080`. For Mandarin, replace the final tag with `rk3588-zh-cn` to use Huayan. RK3588 coverage currently includes these two Piper voices. Other families and voices still require RK3588 graph conversion and board testing.
+Open `http://<board-ip>:8080`. For Mandarin, replace the final tag with `rk3588-zh-cn` to use Huayan. See the supported models table for other RK3588 variants.
 
 The RK3588 Docker configuration needs `systempaths=unconfined` so RKNN can read the board's device tree. These commands grant the container privileged device access. Run images you trust.
 

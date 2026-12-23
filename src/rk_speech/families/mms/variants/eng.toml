@@ -8,3 +8,13 @@ publish = false
 "encoder.rknn" = "c402f5863916605960a36d0ce20243a62fb0e4adf816b40c4e7a989cb32f18a2"
 "decoder.rknn" = "898e95ad5ab5856a36c32a22f4034d43c72cb0b73e1cab2e65ef1f6ef1106f88"
 "README.md" = "116a345c1f51103b5109248b5d0328a6d6483efa98db0d85ce80efdaa976118f"
+
+[targets.rk3588]
+path = "rk3588/eng/default"
+revision = "a0f29242bb224239cf94441c480134c329aa2ad4"
+manual_only = true
+
+[targets.rk3588.artifacts]
+"README.md" = "8cfec1bc349b4d9080f3c6465b4b37acc07755008bc25a3281f51196f18e4728"
+"decoder.rknn" = "32dd1ba8ba169076ac026d999c894dc1fc9324c7bb7cd4227b6ffcc8f6ef63d6"
+"encoder.rknn" = "9722c1d2bb57dcf48ceae6f4768eaabb789705bbfb8c6e92c815c2933a145ed0"

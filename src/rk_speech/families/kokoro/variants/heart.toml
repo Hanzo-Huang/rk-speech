@@ -10,3 +10,16 @@ language_name = "English (US)"
 "voices/af_heart.bin" = "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"
 LICENSE = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 "README.md" = "1ca86ce1137301f37d57e2c874afb8c2cfd2c5f62764f4e2c33c05d699a7bd65"
+
+[targets.rk3588]
+path = "rk3588/en-us/heart/v1.0"
+revision = "b90c356334a1c223be79ef419b86bff92dd168b8"
+processor = "CPU + NPU"
+
+[targets.rk3588.artifacts]
+"LICENSE" = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+"README.md" = "9ac21183cd6aa16ea4ec0216e705254ca8e0b460667b939d1f9f9e1945908f1d"
+"kokoro-bert-512.rknn" = "a5890c6a92815e136b6b65db9cf0cf55c43b709b24804779c0d6058b78943c52"
+"kokoro-cpu.onnx" = "dddda0a5a998c28663089d56131b1e6e02f6defaf3502da65a1caa4dd456570c"
+"tokenizer.json" = "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"
+"voices/af_heart.bin" = "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b"

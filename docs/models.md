@@ -8,6 +8,17 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `piper:rk3588-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
+| `kokoro-heart:rk3588` | US English · Heart | ALBERT text encoder | Ready · public source |
+| `kokoro-zh-xiaobei:rk3588` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
+| `kokoro-convonly-heart-fast:rk3588` | US English · Heart | Final waveform convolutions | Build only · experimental |
+| `matcha-ljspeech:rk3588` | US English · LJSpeech | HiFi-GAN vocoder | Ready · public source |
+| `mms-tts-eng:rk3588` | English | Encoder and decoder | Build only · noncommercial |
+| `mms-tts-spa:rk3588` | Spanish | Decoder | Build only · experimental |
+| `mms-tts-fra:rk3588` | French | Decoder | Build only · experimental |
+| `mms-tts-nan:rk3588` | Min Nan, romanized | Decoder | Build only · experimental |
+| `whisper-base:rk3588` | English or Mandarin · up to 20 s | Encoder and decoder | Ready · public source |
+| `zipformer-bilingual:rk3588` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Ready · public source |
+| `sensevoice-small:rk3588` | English or Mandarin · up to 20 s | Encoder | Build only · public source |
 | `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |
 | `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
 | `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · public source · experimental |
@@ -56,3 +67,7 @@ Piper bundles each selected voice’s model card. Amy references the Mimic 3 dat
 Registry checks on 2026-12-23 confirmed anonymous pulls and hardware inference for RK3576 Piper Amy, Piper Huayan, Whisper Base, Matcha LJSpeech and Zipformer bilingual. Kokoro Heart also passed a fresh anonymous pull, offline package checks, startup, web and API checks, and English speech generation on RK3576. Its 320-character boundary generated speech and its 321-character input was rejected against the documented 320-character limit.
 
 Kokoro Heart tested manifest SHA-256 is `245e679a17ee95f247e887c562e24e39badef81dcef33f09400c939ae11aff50`. Its smoke test generated non-silent 24 kHz mono PCM16 speech. This checks operation and audio format without a full listening evaluation or performance benchmark.
+
+## RK3588 validation
+
+All listed RK3588 variants passed offline package and inference checks with staged runtime files on the reComputer RK3588. TTS tests generated non-silent WAVs and checked input limits. STT tests transcribed English and Mandarin and checked duration limits. Published image checks are recorded separately in each family's validation notes. MMS-TTS remains subject to CC BY-NC 4.0 terms.

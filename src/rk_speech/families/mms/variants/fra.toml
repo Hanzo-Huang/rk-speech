@@ -13,3 +13,16 @@ processor = "CPU + NPU"
 "README.md" = "48e710874e3c06840724067f7e65dd4cad13a00a2fe6fbabab624e679ec3d84d"
 "runtime.json" = "45ae2ca22b54d09aa31f55b2f3866dd0059f5a6104297736704dbdc545f4c663"
 "vocab.json" = "d11c7389cb4eec1237a964f18ed1973a47c8b6db6ad0726c065dd2ade6a9c5eb"
+
+[targets.rk3588]
+path = "rk3588/fra/hybrid-v1"
+revision = "a0f29242bb224239cf94441c480134c329aa2ad4"
+processor = "CPU + NPU"
+
+[targets.rk3588.artifacts]
+"README.md" = "84829edf5fee6973056f3c02bd82c72953e45ad3f9555eec9fe5f39356de302c"
+"config.json" = "d76f3cad35e24a6d10f9d65d833555b7ab8020d8fa8d30eb5d70070ef15ae315"
+"decoder.rknn" = "f7c65dae09ace34cc15155c5a4d16f0a3227caaaa7a997d5ad1d38419ded6e46"
+"encoder.onnx" = "1d42845c175534db9f08dcbfe0d594b6c9580530a0a37991b694beba9c4ed515"
+"runtime.json" = "87544706bf2713373c3b479fbb393a1e4d18775dec135b0097ca893d1cf09618"
+"vocab.json" = "d11c7389cb4eec1237a964f18ed1973a47c8b6db6ad0726c065dd2ade6a9c5eb"

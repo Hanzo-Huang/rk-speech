@@ -12,3 +12,15 @@ language_selection = false
 "vocab.txt" = "a0715804ad587a5fe18208b37296c7bb83a4794c6329e298ae7d07a218576d6f"
 "README.md" = "3bf5e97678d05768432b10abbd409b7d54155d115286baff591b989c1bc412b5"
 "LICENSE-Apache-2.0.txt" = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[targets.rk3588]
+path = "rk3588/bilingual/en-zh"
+revision = "8702d5d5bd3197d10881af2a97a585893f805ed0"
+
+[targets.rk3588.artifacts]
+"LICENSE-Apache-2.0.txt" = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+"README.md" = "ef7cd9ed9d7f440a92cc2de40af4c698bb26745c2d68f4d2ba304efa504cfe74"
+"decoder.rknn" = "fb9879d2a7281a13eb4559c80ac2368225c6621c61f747511dedcac42dea0f83"
+"encoder.rknn" = "2238b74c9238f40b718fea27227f2f7366c752fd43e8e627f418817c69ffa347"
+"joiner.rknn" = "0804ddc8b38616b8acd0710f7d40ff3cdcf6e34c285eac19cf4658610a69aa68"
+"vocab.txt" = "a0715804ad587a5fe18208b37296c7bb83a4794c6329e298ae7d07a218576d6f"

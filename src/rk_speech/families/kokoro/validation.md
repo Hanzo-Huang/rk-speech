@@ -1,0 +1,43 @@
+# Kokoro RK3588 validation
+
+Model repository: [Kokoro-RKNN2 at b90c356](https://huggingface.co/HanzoHuang/Kokoro-RKNN2/tree/b90c356334a1c223be79ef419b86bff92dd168b8).
+RKNN Toolkit2 2.3.2 was used for the Rockchip graphs. The Heart and Xiaobei
+encoder runs on the NPU and the synthesis graph runs on CPU. Heart Fast uses
+the pinned upstream ConvOnly release; its frontend runs on CPU and its prefix
+and tail use RKNN graphs.
+
+| Variant | Language | Runtime directory | WAV duration |
+| --- | --- | --- | --- |
+| Heart | English (US) | [rk3588/en-us/heart/v1.0](https://huggingface.co/HanzoHuang/Kokoro-RKNN2/tree/b90c356334a1c223be79ef419b86bff92dd168b8/rk3588/en-us/heart/v1.0) | 5.750 s |
+| Xiaobei | Mandarin Chinese | [rk3588/zh-cn/xiaobei/v1.0](https://huggingface.co/HanzoHuang/Kokoro-RKNN2/tree/b90c356334a1c223be79ef419b86bff92dd168b8/rk3588/zh-cn/xiaobei/v1.0) | 6.400 s |
+| Heart Fast | English (US) | [rk3588/en-us/heart-fast/v1.0](https://huggingface.co/HanzoHuang/Kokoro-RKNN2/tree/b90c356334a1c223be79ef419b86bff92dd168b8/rk3588/en-us/heart-fast/v1.0) | 8.000 s |
+
+## Checks
+
+- Package: `rk_speech.verify --soc rk3588` passed for each staged package.
+- Hardware: offline containers on the reComputer RK3588 passed startup, web
+  root, voice listing and speech API checks. The 24 kHz mono PCM outputs were
+  non-silent. Inputs over 320 characters and speeds below 0.5 returned 422.
+- Registry: the model repository inventory and every SHA-256 were verified at
+  the revision above.
+  No GHCR image was published as part of these checks.
+
+Prompts: Heart: `The quick brown fox jumps over the lazy dog. Welcome to offline speech synthesis.`;
+Xiaobei: `你好，欢迎使用离线语音合成系统。今天天气很好。`; Heart Fast:
+`The quick brown fox jumps over the lazy dog. This is an offline speech synthesis demonstration running on the Rockchip processor.`
+
+Heart Fast is experimental and rejects durations outside its measured profiles,
+including very short prompts. Xiaobei and Heart Fast remain build only.
+Other voices in the [pinned ONNX export](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)
+are not exposed as RK3588 variants. The remaining exported voice files are
+`af`, `af_alloy`, `af_aoede`, `af_bella`, `af_jessica`, `af_kore`,
+`af_nicole`, `af_nova`, `af_river`, `af_sarah`, `af_sky`, `am_adam`,
+`am_echo`, `am_eric`, `am_fenrir`, `am_liam`, `am_michael`, `am_onyx`,
+`am_puck`, `am_santa`, `bf_alice`, `bf_emma`, `bf_isabella`, `bf_lily`,
+`bm_daniel`, `bm_fable`, `bm_george`, `bm_lewis`, `ef_dora`, `em_alex`,
+`em_santa`, `ff_siwis`, `hf_alpha`, `hf_beta`, `hm_omega`, `hm_psi`,
+`if_sara`, `im_nicola`, `jf_alpha`, `jf_gongitsune`, `jf_nezumi`,
+`jf_tebukuro`, `jm_kumo`, `pf_dora`, `pm_alex`, `pm_santa`,
+`zf_xiaoni`, `zf_xiaoxiao`, `zf_xiaoyi`, `zm_yunjian`, `zm_yunxi`,
+`zm_yunxia` and `zm_yunyang`. These smoke checks do not establish
+native speaker listening quality or benchmark performance.

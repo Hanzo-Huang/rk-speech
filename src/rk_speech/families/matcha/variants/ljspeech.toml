@@ -10,3 +10,16 @@ language_name = "English (US)"
 "README.md" = "c935fe516c673167b9b43a0644badd8d9e3664bb5bdd5de31151f88a5cf00eaa"
 "LICENSE-HiFi-GAN-MIT.txt" = "5eec017ce442989e01a46cd9cd6aeb13cd0aa3b3943f681577bda00475afaa23"
 "LICENSE-Apache-2.0.txt" = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+
+[targets.rk3588]
+path = "rk3588/en-us/ljspeech"
+revision = "b89ea37a541c3ba22557859e450b94f3b9f3a021"
+processor = "CPU + NPU"
+
+[targets.rk3588.artifacts]
+"LICENSE-Apache-2.0.txt" = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+"LICENSE-HiFi-GAN-MIT.txt" = "5eec017ce442989e01a46cd9cd6aeb13cd0aa3b3943f681577bda00475afaa23"
+"README.md" = "78e2ca75c10170dd2cc2d54b31ca5b3dd255a90f52fb965dd09c14747aa6f2fd"
+"acoustic.onnx" = "f8e8bae6f731310a1cda0012871ed5e91b0d19f1e2ceff077f62922bba95e3c1"
+"tokens.txt" = "bcb4a50830e9402112fe8cb57d53ae8523908868a5015f2040dde5f5fd231697"
+"vocoder.rknn" = "ae6c5a4c48ed758246045c2c05446a5842e30d0c998fa9e212aa80736c461b7c"

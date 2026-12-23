@@ -57,8 +57,9 @@ class KokoroConvOnlyVoice:
     def __init__(self, directory: Path):
         directory = Path(directory)
         bundle = directory / "bundle"
-        manifest_sha = packaged_model(directory.parent)["bundle"]["manifest_sha256"]
-        cfg = KokoroConvOnlyConfig("rk3576", bundle, manifest_sha256=manifest_sha)
+        model = packaged_model(directory.parent)
+        cfg = KokoroConvOnlyConfig(model.get("platform", "rk3576"), bundle,
+                                   manifest_sha256=model["bundle"]["manifest_sha256"])
         self.backend = KokoroConvOnlyBackend(cfg)
         self.backend.preload()
         self.backend.prefix = _OrtPrefix(directory / "kokoro-prefix-ort.onnx")

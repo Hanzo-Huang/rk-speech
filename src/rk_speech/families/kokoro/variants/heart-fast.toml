@@ -15,3 +15,20 @@ required_files = ["prefix/models/main0.fp16.rknn", "tail/merge-rank4.rk3576.fp16
 [bundle.identity]
 schema = "kokoro.convonly.bundle.v1"
 status = "CANDIDATE_MANIFEST_ONLY"
+
+[targets.rk3588]
+path = "rk3588/en-us/heart-fast/v1.0"
+revision = "b90c356334a1c223be79ef419b86bff92dd168b8"
+processor = "CPU + NPU"
+manual_only = true
+
+[targets.rk3588.bundle]
+manifest = "convonly.manifest.json"
+manifest_sha256 = "83733c717e0ce5b76ac1295e4827cf3ad2e111955259e9d670897e100fabeb6e"
+generated_files = ["kokoro-prefix-ort.onnx"]
+required_files = ["prefix/models/main0.fp16.rknn", "tail/merge-official-v9.rk3588.fp16.rknn", "tail/models/branch0_unit0_conv1.convonly.rk3588.fp16.rknn", "generator-dynamic-hardened.onnx"]
+
+[targets.rk3588.bundle.identity]
+schema = "kokoro.convonly.bundle.v1"
+platform = "rk3588"
+precision = "FP16"
