@@ -23,6 +23,8 @@ The board uses card1 and renderD129. Docker requires systempaths=unconfined with
 | rk3588-en-us | af623d674219ab6edb7b3f6bc674a3827b06ff51c8d1026b64cfab3d54105625 |
 | rk3588-zh-cn | df709dc4f03cc76805aeba3fd431097e75f34a390b9a0a9678017f3a7b188a57 |
 
-Anonymous downloads succeeded on Seeed-Dev. Direct board downloads encountered CDN EOF errors, so the exact published images were transferred as Docker archives for inference testing. This validates the published packages and hardware inference. A fresh direct pull from the RK3588 network remains affected by its CDN connectivity.
+Anonymous downloads succeeded on Seeed-Dev. Direct board downloads encountered CDN EOF errors, so the exact published images were transferred as Docker archives for inference testing. This validates the published packages and hardware inference. After loading the archives, anonymous Docker pulls of both tags succeeded and confirmed the published manifest digests with cached layers. A complete fresh download from the RK3588 network was not demonstrated.
 
 Fresh anonymous pulls of the RK3576 Amy and Huayan images also passed offline startup, web and speech checks.
+
+Final shipped-image checks generated a full 96-character English sentence with 155136 frames and a 21-character Mandarin sentence with 90624 frames, both at 22050 Hz with nonzero RMS. Both passed package verification and returned HTTP 200 for health, web, models and voices. Temporary test containers were removed.
