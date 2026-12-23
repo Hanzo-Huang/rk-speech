@@ -122,14 +122,21 @@ jobs:
       - name: Publish verified images
         if: env.PUBLISH == 'true'
         run: |
+          push_image() {
+            for attempt in 1 2 3 4; do
+              if docker push "$1"; then return 0; fi
+              if [[ "$attempt" == 4 ]]; then return 1; fi
+              sleep "$((attempt * 5))"
+            done
+          }
           while IFS=$'\t' read -r package tag alias; do
             image="ghcr.io/${GITHUB_REPOSITORY,,}/$package"
             docker tag "$image:$tag" "$image:$tag-${GITHUB_SHA}"
-            docker push "$image:$tag-${GITHUB_SHA}"
-            docker push "$image:$tag"
+            push_image "$image:$tag-${GITHUB_SHA}"
+            push_image "$image:$tag"
             if [[ -n "$alias" ]]; then
               docker tag "$image:$tag" "$image:$alias"
-              docker push "$image:$alias"
+              push_image "$image:$alias"
             fi
             reference="$image:${alias:-$tag}"
             {
