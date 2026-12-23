@@ -4,6 +4,38 @@ Run offline text-to-speech on Rockchip RK3576 and RK3588, or speech recognition 
 
 [Model coverage](docs/models.md) · [API examples](docs/api.md) · [Editing and releasing](docs/development.md)
 
+## Supported models and languages
+
+The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
+
+| Model or variant | Task | Tested languages | RK3576 | RK3588 |
+| --- | --- | --- | --- | --- |
+| Piper · Amy medium | Text to speech | English (US) | Published | Published |
+| Piper · Huayan medium | Text to speech | Mandarin Chinese | Published | Published |
+| Kokoro · Heart | Text to speech | English (US) | Published | — |
+| Matcha · LJSpeech | Text to speech | English (US) | Published | — |
+| Whisper · Base | Speech to text | English, Mandarin Chinese · up to 20 s | Published | — |
+| Zipformer · Bilingual | Speech to text | English, Mandarin Chinese · up to 60 s | Published | — |
+| Kokoro · Xiaobei | Text to speech | Mandarin Chinese | Build only | — |
+| Kokoro · Heart Fast | Text to speech | English (US) | Build only · experimental | — |
+| MMS-TTS | Text to speech | English, Spanish, French, Min Nan (romanized) | Build only¹ | — |
+| SenseVoice · Small | Speech to text | English, Mandarin Chinese · up to 20 s | Build only | — |
+
+¹ MMS Spanish, French and Min Nan are experimental. Their native-speaker listening quality remains unverified.
+
+Use the image suffix below after `ghcr.io/hanzo-huang/rk-speech/` in the matching board's run command.
+
+| Published variant | RK3576 image suffix | RK3588 image suffix |
+| --- | --- | --- |
+| Piper Amy | `piper:rk3576-en-us` | `piper:rk3588-en-us` |
+| Piper Huayan | `piper:rk3576-zh-cn` | `piper:rk3588-zh-cn` |
+| Kokoro Heart | `kokoro-heart:rk3576` | — |
+| Matcha LJSpeech | `matcha-ljspeech:rk3576` | — |
+| Whisper Base | `whisper-base:rk3576` | — |
+| Zipformer Bilingual | `zipformer-bilingual:rk3576` | — |
+
+Piper also has 32 additional RK3576 voice bundles covering English, Spanish and French. They passed offline speech smoke tests and require explicit model selection for builds. Some have publication disabled pending license review. See [all variants, model sources and validation](docs/models.md) for coverage and terms. The languages above describe this project's tested coverage.
+
 ## Run from GitHub Container Registry
 
 Choose the command for your Seeed reComputer devkit. Docker downloads the model and service together on the first run. The examples below use public images.
