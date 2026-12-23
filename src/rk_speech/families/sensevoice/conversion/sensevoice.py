@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Convert a fixed-shape (1,344,560) SenseVoice encoder ONNX graph."""
 import argparse
-import hashlib
 from importlib.metadata import version
 from pathlib import Path
 
@@ -9,15 +8,7 @@ from rknn.api import RKNN
 import onnx.helper
 from onnx.onnx_ml_pb2 import ModelProto
 
-SOURCE_SHA256 = "ebfdbe962ce2fc5707821792cce39251e210bbf45c7482f3151765ae2da33df9"
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+from sensevoice_graph import is_reviewed_encoder
 
 
 def main():
@@ -31,8 +22,8 @@ def main():
         parser.error("Use RKNN Toolkit2 2.3.2")
     if not args.encoder_onnx.is_file():
         parser.error(f"ONNX input does not exist: {args.encoder_onnx}")
-    if sha256(args.encoder_onnx) != SOURCE_SHA256:
-        parser.error("ONNX input does not match the reviewed SenseVoice source digest")
+    if not is_reviewed_encoder(args.encoder_onnx):
+        parser.error("ONNX input does not match the reviewed SenseVoice graph and shapes")
     rknn = RKNN(verbose=False)
     try:
         # Toolkit 2.3.2 calls ONNX's legacy descriptor.label API. Protobuf 7
