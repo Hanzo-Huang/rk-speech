@@ -13,3 +13,16 @@ The 32 additional variants use `manual_only = true`. Select an ID from `PYTHONPA
 Amy medium and Huayan medium passed offline package verification, startup, health, browser, models, voices and speech API checks on the reComputer RK3588 devkit with RKNN 2.3.2. Native-language prompts generated non-silent 22050 Hz mono PCM16 WAVs of 2.670 and 2.902 seconds. Both accepted the 2000-character boundary and rejected 2001 characters with HTTP 422. The CPU encoder uses two threads and the NPU runs the decoder. No repeated performance benchmark or full listening evaluation was performed. Other variants and families remain untested on RK3588.
 
 The board uses card1 and renderD129. Docker requires systempaths=unconfined with the privileged run command and a read-only device-tree compatible mount.
+
+## Published image checks on 2026-12-23
+
+[Release run](https://github.com/Hanzo-Huang/rk-speech/actions/runs/51221609242) published the following RK3588 images after offline package checks. Both shipped images passed offline startup, web, API and native-language speech tests on the RK3588. No application or model directory was mounted for these tests.
+
+| Tag under ghcr.io/hanzo-huang/rk-speech/piper | Manifest SHA-256 |
+| --- | --- |
+| rk3588-en-us | af623d674219ab6edb7b3f6bc674a3827b06ff51c8d1026b64cfab3d54105625 |
+| rk3588-zh-cn | df709dc4f03cc76805aeba3fd431097e75f34a390b9a0a9678017f3a7b188a57 |
+
+Anonymous downloads succeeded on Seeed-Dev. Direct board downloads encountered CDN EOF errors, so the exact published images were transferred as Docker archives for inference testing. This validates the published packages and hardware inference. A fresh direct pull from the RK3588 network remains affected by its CDN connectivity.
+
+Fresh anonymous pulls of the RK3576 Amy and Huayan images also passed offline startup, web and speech checks.

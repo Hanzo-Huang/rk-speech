@@ -8,7 +8,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `piper:rk3588-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
-| `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |
+| `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source · GHCR authentication currently required |
 | `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
 | `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · public source · experimental |
 | `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Public source |
@@ -52,3 +52,5 @@ Each family has a repository under Hugging Face **Models** with a README and fol
 The MMS-TTS repository contains English, Spanish, French and Min Nan bundles. Failed French and Spanish all-RKNN conversions are preserved in its archive and excluded from builds. [Upstream MMS](https://huggingface.co/facebook/mms-tts) lists over 1,100 languages, each with a separate checkpoint. This project covers only the four listed above. MMS remains subject to CC BY-NC 4.0 noncommercial terms.
 
 Piper bundles each selected voice’s model card. Amy references the Mimic 3 dataset, and Huayan lists its dataset license as unknown. MMS-TTS uses CC BY-NC 4.0 weights. Review the terms of each model and voice before releasing an image. [Piper source and license](https://github.com/OHF-Voice/piper1-gpl/tree/v1.3.0) · [MMS-TTS model card](https://huggingface.co/facebook/mms-tts) · [SenseVoice model terms](https://huggingface.co/FunAudioLLM/SenseVoiceSmall)
+
+Registry checks on 2026-12-23 confirmed anonymous pulls and hardware inference for RK3576 Piper Amy, Piper Huayan, Whisper Base, Matcha LJSpeech and Zipformer bilingual. Kokoro Heart returned HTTP 401 for anonymous access. Its package visibility still needs owner access in GitHub Packages.
