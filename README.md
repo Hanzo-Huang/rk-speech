@@ -6,20 +6,22 @@ Run offline text-to-speech on Rockchip RK3576 and RK3588, or speech recognition 
 
 ## Supported models and languages
 
-The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
+TTS means text to speech. STT means speech to text. The table lists this project's tested variants and languages. **Published** images are available from GHCR. **Build only** variants require a source build. A dash means the variant has no tested image for that board.
 
 | Model or variant | Task | Tested languages | RK3576 | RK3588 |
 | --- | --- | --- | --- | --- |
-| Piper · Amy medium | Text to speech | English (US) | Published | Published |
-| Piper · Huayan medium | Text to speech | Mandarin Chinese | Published | Published |
-| Kokoro · Heart | Text to speech | English (US) | Published | — |
-| Matcha · LJSpeech | Text to speech | English (US) | Published | — |
-| Whisper · Base | Speech to text | English, Mandarin Chinese · up to 20 s | Published | — |
-| Zipformer · Bilingual | Speech to text | English, Mandarin Chinese · up to 60 s | Published | — |
-| Kokoro · Xiaobei | Text to speech | Mandarin Chinese | Build only | — |
-| Kokoro · Heart Fast | Text to speech | English (US) | Build only · experimental | — |
-| MMS-TTS | Text to speech | English, Spanish, French, Min Nan (romanized) | Build only¹ | — |
-| SenseVoice · Small | Speech to text | English, Mandarin Chinese · up to 20 s | Build only | — |
+| Piper · Amy medium | TTS | English (US) | Published | Published |
+| Piper · Huayan medium | TTS | Mandarin Chinese | Published | Published |
+| Kokoro · Heart | TTS | English (US) | Published | — |
+| Matcha · LJSpeech | TTS | English (US) | Published | — |
+| Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | — |
+| Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | — |
+| Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only | — |
+| Kokoro · Heart Fast | TTS | English (US) | Build only · experimental | — |
+| MMS-TTS | TTS | English, Spanish, French, Min Nan (romanized) | Build only¹ | — |
+| SenseVoice · Small | STT | English, Mandarin Chinese · up to 20 s | Build only | — |
+
+RK3588 currently has tested images for Piper Amy and Huayan only. Kokoro, Matcha, MMS-TTS, Whisper, Zipformer and SenseVoice currently have RK3576 graphs. Each needs RK3588 conversion and inference validation before an RK3588 image can be published.
 
 ¹ MMS Spanish, French and Min Nan are experimental. Their native-speaker listening quality remains unverified.
 
