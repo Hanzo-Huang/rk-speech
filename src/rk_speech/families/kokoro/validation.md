@@ -27,10 +27,9 @@ Xiaobei: `你好，欢迎使用离线语音合成系统。今天天气很好。`
 `The quick brown fox jumps over the lazy dog. This is an offline speech synthesis demonstration running on the Rockchip processor.`
 
 Heart Fast is experimental and rejects durations outside its measured profiles,
-including very short prompts. Xiaobei passed the RK3588 package and offline
-speech checks and is release eligible under the Apache-2.0 license. A fresh
-GHCR image and anonymous registry test are still required before it is listed
-as published.
+including very short prompts. Xiaobei is published for RK3588 under the upstream
+Apache-2.0 license. The RK3576 Xiaobei variant remains build-only until it gets
+its own release and image test.
 Other voices in the [pinned ONNX export](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)
 are not exposed as RK3588 variants. The remaining exported voice files are
 `af`, `af_alloy`, `af_aoede`, `af_bella`, `af_jessica`, `af_kore`,
@@ -57,3 +56,22 @@ mono PCM at 24000 Hz. Inputs of 321 characters and speeds outside 0.5 to 2.0
 returned HTTP 422. No performance or listening benchmark was performed.
 
 Manifest SHA-256 is `ddbab34d6dc5390c82a92e7ab144250910d7bb4f1b4407803d54217294650018`.
+
+## Published RK3588 Xiaobei image
+
+[Release workflow](https://github.com/Hanzo-Huang/rk-speech/actions/runs/52440587098)
+published `kokoro-zh-xiaobei:rk3588`. An anonymous pull through a fresh empty
+Docker config succeeded; its GHCR digest is
+`sha256:f0ee9292cdda0a471f193696c932dac3985df5115490fbeca49aecad4a6fd575`.
+The fresh image passed `rk_speech.verify --soc rk3588 --engine kokoro-zh
+--model xiaobei`, startup, health, web root, OpenAPI, model listing and voice
+listing.
+
+The real speech request used `你好，欢迎使用离线语音合成系统。今天天气很好。`
+and returned HTTP 200 with a non-silent 6.400-second, 24 kHz, mono, 16-bit PCM
+WAV. A 321-character input, speed 0.49 and speed 2.01 each returned HTTP 422.
+The test ran on `recomputer-rk3588-devkit` with `/dev/dri/card1` and
+`/dev/dri/renderD129`. RKNN reported runtime 2.3.2, driver 0.9.8 and target
+RK3588/RKNPU v2. Port 8080 was occupied by the preserved `one-kvm` service, so
+the test used port 8081. Only the Xiaobei test container was removed after the
+checks. No performance benchmark was run.

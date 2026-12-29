@@ -33,7 +33,11 @@ Runtime bundles for RK Speech, an offline ARM64 Docker service with a browser in
 
 Each variant passed offline package and API smoke checks on the reComputer RK3588. The runtime directories include attribution and conversion details.
 
-Heart Fast is experimental and accepts only its measured duration profiles. Xiaobei passed offline package and speech checks on both Rockchip targets and is release eligible under the upstream Apache 2.0 license. Its image is pending an anonymous GHCR pull and final board check.
+Heart Fast is experimental and accepts only its measured duration profiles. Xiaobei is published for RK3588 as `kokoro-zh-xiaobei:rk3588` under the upstream Apache 2.0 license. RK3576 Xiaobei remains build-only with manual selection; `publish = true` makes a model eligible for publication but does not publish every SoC target.
+
+## Published RK3588 image
+
+The [release workflow](https://github.com/Hanzo-Huang/rk-speech/actions/runs/52440587098) published `ghcr.io/hanzo-huang/rk-speech/kokoro-zh-xiaobei:rk3588`, digest `sha256:f0ee9292cdda0a471f193696c932dac3985df5115490fbeca49aecad4a6fd575`. An anonymous pull, package checks and real Mandarin speech test passed on `recomputer-rk3588-devkit`.
 
 ## Run on RK3576
 
