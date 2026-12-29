@@ -15,6 +15,8 @@ Use the RK Speech Docker build with the engine and model ID shown above. The bui
 
 ## Attribution and licenses
 
-SenseVoice-Small is by FunAudioLLM (Alibaba / ModelScope). These files are modified conversions of [SenseVoice-Small](https://huggingface.co/FunAudioLLM/SenseVoiceSmall/tree/a55fe714873a85f65ef41d6d89072995b95d13b0), using the [lovemefan ONNX export](https://huggingface.co/lovemefan/SenseVoice-onnx/tree/8a5ee5b014950890a07246bc590a4f77b3ef67a4) and sherpa-onnx assets by csukuangfj. The [FunASR Model Open Source License](https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE) applies and requires source and author attribution.
+SenseVoiceSmall is by FunAudioLLM / FunASR, Alibaba Group. These files are modified conversions of [SenseVoiceSmall](https://huggingface.co/FunAudioLLM/SenseVoiceSmall/tree/a55fe714873a85f65ef41d6d89072995b95d13b0), using the [lovemefan ONNX export](https://huggingface.co/lovemefan/SenseVoice-onnx/tree/8a5ee5b014950890a07246bc590a4f77b3ef67a4) and sherpa-onnx assets by csukuangfj.
 
-License texts are included in each runtime directory.
+The [FunASR Model Open Source License v1.1](https://github.com/QwenAudio/SenseVoice/blob/995f3f014d60436dd3f0272b1cad4daa6a46d35c/MODEL_LICENSE.md) and its SenseVoiceSmall clarification apply to the converted model weights. The clarification permits commercial use and distribution of converted weights when the source and authors are credited and the SenseVoiceSmall name is retained. It recommends including the clarification with redistributed weights. The encoder export, tokenizer, sherpa-onnx assets, and other bundled files have separate terms and must be reviewed independently.
+
+The original FunASR model license text is included in each runtime directory. The official clarification is linked above.

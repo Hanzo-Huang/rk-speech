@@ -4,6 +4,6 @@ SenseVoice Small, `rk3588/small/multilingual`, revision `9c0ef5251aaa8f28c0d8451
 
 - Package: `rk_speech.verify --soc rk3588 --engine sensevoice --model small` passed in an offline container with the staged runtime and files.
 - Hardware: RK3588 devkit, RKNN runtime and compiler 2.3.2. Startup, web root, health, models and transcription API passed. The upstream Model Zoo English and Mandarin WAVs produced meaningful transcripts. A 21 second WAV returned 422 against the 20 second limit. The encoder ran on the NPU; feature extraction and CTC decoding ran on CPU.
-- Registry: inventory and SHA-256 verified at the revision above. Image publication remains disabled under the FunASR model license.
+- Registry: inventory and SHA-256 verified at the revision above. The [official SenseVoiceSmall license clarification](https://github.com/QwenAudio/SenseVoice/blob/995f3f014d60436dd3f0272b1cad4daa6a46d35c/MODEL_LICENSE.md) permits commercial use and distribution of converted weights when the source and authors are credited and the SenseVoiceSmall name is retained. Other bundled files, including the ONNX export, tokenizer and sherpa-onnx assets, require separate license review. The image has not been published.
 
-Hardware checks used the existing RK3588 container with candidate files mounted. A freshly built image still needs its registry check.
+Hardware checks used the existing RK3588 container with candidate files mounted. A freshly built image still needs anonymous-pull and board inference checks.
