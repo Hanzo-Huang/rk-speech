@@ -3,8 +3,9 @@ engine = "kokoro-zh"
 name = "Xiaobei"
 language = "zh-CN"
 language_name = "Mandarin Chinese"
-publish = false
+publish = true
 manual_only = true
+license = "Apache-2.0"
 processor = "CPU + NPU"
 
 [artifacts]

@@ -27,7 +27,10 @@ Xiaobei: `你好，欢迎使用离线语音合成系统。今天天气很好。`
 `The quick brown fox jumps over the lazy dog. This is an offline speech synthesis demonstration running on the Rockchip processor.`
 
 Heart Fast is experimental and rejects durations outside its measured profiles,
-including very short prompts. Xiaobei and Heart Fast remain build only.
+including very short prompts. Xiaobei passed the RK3588 package and offline
+speech checks and is release eligible under the Apache-2.0 license. A fresh
+GHCR image and anonymous registry test are still required before it is listed
+as published.
 Other voices in the [pinned ONNX export](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)
 are not exposed as RK3588 variants. The remaining exported voice files are
 `af`, `af_alloy`, `af_aoede`, `af_bella`, `af_jessica`, `af_kore`,

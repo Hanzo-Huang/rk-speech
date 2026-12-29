@@ -9,7 +9,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `piper:rk3576-en-us` | US English · Amy | Decoder | Public source |
 | `piper:rk3576-zh-cn` | Mandarin · Huayan | Decoder | Public source |
 | `kokoro-heart:rk3588` | US English · Heart | ALBERT text encoder | Published · public source |
-| `kokoro-zh-xiaobei:rk3588` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
+| `kokoro-zh-xiaobei:rk3588` | Mandarin · Xiaobei | ALBERT text encoder | Release pending · Apache-2.0 |
 | `kokoro-convonly-heart-fast:rk3588` | US English · Heart | Final waveform convolutions | Build only · experimental |
 | `matcha-ljspeech:rk3588` | US English · LJSpeech | HiFi-GAN vocoder | Published · public source |
 | `mms-tts-eng:rk3588` | English | Encoder and decoder | Build only · noncommercial |
@@ -20,7 +20,7 @@ Add the image suffix to `ghcr.io/<owner>/<repository>/` after publication. **Pub
 | `zipformer-bilingual:rk3588` | English and Mandarin · up to 60 s | Encoder, decoder and joiner | Published · public source |
 | `sensevoice-small:rk3588` | English or Mandarin · up to 20 s | Encoder | Build only · public source |
 | `kokoro-heart:rk3576` | US English · Heart | ALBERT text encoder | Public source |
-| `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · public source |
+| `kokoro-zh-xiaobei:rk3576` | Mandarin · Xiaobei | ALBERT text encoder | Build only · manual selection |
 | `kokoro-convonly-heart-fast:rk3576` | US English · Heart | Final waveform convolutions | Build only · public source · experimental |
 | `matcha-ljspeech:rk3576` | US English · LJSpeech | HiFi-GAN vocoder | Public source |
 | `mms-tts-eng:rk3576` | English | Encoder and decoder | Build only · public source |

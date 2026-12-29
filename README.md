@@ -16,7 +16,7 @@ TTS means text to speech. STT means speech to text. The table lists this project
 | Matcha · LJSpeech | TTS | English (US) | Published | Published |
 | Whisper · Base | STT | English, Mandarin Chinese · up to 20 s | Published | Published |
 | Zipformer · Bilingual | STT | English, Mandarin Chinese · up to 60 s | Published | Published |
-| Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only | Build only |
+| Kokoro · Xiaobei | TTS | Mandarin Chinese | Build only · manual selection | Release pending |
 | Kokoro · Heart Fast | TTS | English (US) | Build only · experimental | Build only · experimental |
 | MMS-TTS | TTS | English, Spanish, French, Min Nan (romanized) | Build only¹ | Build only¹ |
 | SenseVoice · Small | STT | English, Mandarin Chinese · up to 20 s | Build only | Build only |
@@ -25,11 +25,12 @@ TTS means text to speech. STT means speech to text. The table lists this project
 
 Use the image suffix below after `ghcr.io/hanzo-huang/rk-speech/` in the matching board's run command.
 
-| Published variant | RK3576 image suffix | RK3588 image suffix |
+| Published or pending image | RK3576 image suffix | RK3588 image suffix |
 | --- | --- | --- |
 | Piper Amy | `piper:rk3576-en-us` | `piper:rk3588-en-us` |
 | Piper Huayan | `piper:rk3576-zh-cn` | `piper:rk3588-zh-cn` |
 | Kokoro Heart | `kokoro-heart:rk3576` | `kokoro-heart:rk3588` |
+| Kokoro Xiaobei | `kokoro-zh-xiaobei:rk3576` | `kokoro-zh-xiaobei:rk3588` |
 | Matcha LJSpeech | `matcha-ljspeech:rk3576` | `matcha-ljspeech:rk3588` |
 | Whisper Base | `whisper-base:rk3576` | `whisper-base:rk3588` |
 | Zipformer Bilingual | `zipformer-bilingual:rk3576` | `zipformer-bilingual:rk3588` |
