@@ -70,4 +70,4 @@ Kokoro Heart tested manifest SHA-256 is `245e679a17ee95f247e887c562e24e39badef81
 
 ## RK3588 validation
 
-All listed RK3588 variants passed offline package and inference checks with staged runtime files on the reComputer RK3588. TTS tests generated non-silent WAVs and checked input limits. STT tests transcribed English and Mandarin and checked duration limits. Published image checks are recorded separately in each family's validation notes. MMS-TTS remains subject to CC BY-NC 4.0 terms.
+The 13 RK3588 variants in the table above, including Piper Amy and Huayan, passed offline package and inference checks with staged runtime files on the reComputer RK3588. TTS tests generated non-silent WAVs and checked input limits. STT tests transcribed English and Mandarin and checked duration limits. Published image checks are recorded separately in each family's validation notes. MMS-TTS remains subject to CC BY-NC 4.0 terms.
